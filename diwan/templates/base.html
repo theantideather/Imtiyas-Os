@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100c" media="(prefers-color-scheme: dark)">
+<title>{% block title %}Diwan{% endblock %}</title>
+<meta name="description" content="Diwan: meeting rooms, desks, door panels and Beacon units, on your own servers, in English and Arabic.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Diwan">
+<link rel="stylesheet" href="/static/css/ios.css">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% block nav %}
+<header class="navbar">
+  <div class="navbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16"/><path d="M6 8.5a6 6 0 0 1 12 0"/><circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+      <span>Diwan</span>
+    </a>
+    <span class="t-foot" style="margin-inline-start:4px">{% block section %}{% endblock %}</span>
+    <span class="spacer"></span>
+    {% block navright %}{% endblock %}
+    <button class="btn btn-plain btn-sm" id="lang-btn" type="button">العربية</button>
+    <button class="persona" id="persona-btn" type="button" aria-label="Switch demo persona"></button>
+  </div>
+</header>
+{% endblock %}
+{% block body %}{% endblock %}
+<script src="/static/js/core.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

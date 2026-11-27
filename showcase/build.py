@@ -1,4 +1,4 @@
-"""Build the Imtiaz OS showcase.
+"""Build the Diwan showcase.
 
   python3 showcase/build.py
     dist/              static site for Netlify or any static host (also served by the app at /)
@@ -13,10 +13,29 @@ ROOT = HERE.parent
 DIST = ROOT / "dist"
 ART = HERE / "artifact"
 
-TITLE = "Imtiaz OS"
-DESC = "Imtiaz OS: meeting rooms, desks, door panels and Beacon units on phone, tablet, wall panel and desktop. On your own servers, in English and Arabic."
+TITLE = "Diwan"
+DESC = "Diwan (ديوان): meeting rooms, desks, door panels and Beacon units on phone, tablet, wall panel and desktop. On your own servers, in English and Arabic."
 
-body = (SRC / "body.html").read_text()
+import re
+
+SB = ('<div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-i">'
+      '<svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+      '<svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.4-1.5A10.4 10.4 0 0 0 8 .5 10.4 10.4 0 0 0 .6 3.5L2 5a8.3 8.3 0 0 1 6-2.4zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.4-1.5A7 7 0 0 0 8 4.2a7 7 0 0 0-4.8 1.9l1.4 1.5c.9-.8 2.1-1.3 3.4-1.3zM8 10l2-2.1a3 3 0 0 0-4 0z"/></svg>'
+      '<svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="currentColor" opacity=".4"/></svg>'
+      '</span></div>')
+
+
+def iphone(html: str) -> str:
+    """Give every phone screen a real iOS status bar and home indicator around the app."""
+    return re.sub(r'<div class="phone"><div class="screen">(.*?)</div></div>',
+                  lambda m: f'<div class="phone"><div class="screen">{SB}{m.group(1)}<div class="hi" aria-hidden="true"></div></div></div>',
+                  html, flags=re.S)
+
+
+body_en = iphone((SRC / "body.html").read_text())
+body_ar = iphone((SRC / "body.ar.html").read_text())
+body = (f'<div class="lang-root" id="lang-en" lang="en" dir="ltr">\n{body_en}\n</div>\n'
+        f'<div class="lang-root" id="lang-ar" lang="ar" dir="rtl" hidden>\n{body_ar}\n</div>')
 css = (SRC / "showcase.css").read_text()
 js = (SRC / "showcase.js").read_text()
 
@@ -38,7 +57,7 @@ for f in (HERE / "media").iterdir():
     shutil.copy2(f, DIST / "media" / f.name)
 shutil.copy2(SRC / "showcase.css", DIST / "showcase.css")
 shutil.copy2(SRC / "showcase.js", DIST / "showcase.js")
-shutil.copy2(ROOT / "imtiaz" / "static" / "icon.svg", DIST / "icon.svg")
+shutil.copy2(ROOT / "diwan" / "static" / "icon.svg", DIST / "icon.svg")
 (DIST / "index.html").write_text(f"""<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -48,7 +67,7 @@ shutil.copy2(ROOT / "imtiaz" / "static" / "icon.svg", DIST / "icon.svg")
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Imtiaz OS">
+<meta name="apple-mobile-web-app-title" content="Diwan">
 <link rel="stylesheet" href="showcase.css">
 </head>
 <body>

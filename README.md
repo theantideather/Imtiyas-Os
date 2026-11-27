@@ -1,4 +1,4 @@
-# Imtiaz OS
+# Diwan
 
 Workplace booking for meeting rooms, desks, door panels and Beacon units, on your own server, in English and Arabic. Rebuilt from the Majlis product page, with more features, an Apple-style interface and the Royal Army of Oman palette with royal maroon and gold.
 
@@ -32,7 +32,7 @@ The demo database seeds itself on first start (3 floors, 19 rooms, 72 desks, 10 
 Python 3.11+, FastAPI, SQLite (standard library), Jinja templates, plain JavaScript with no build step. System fonts only, nothing loaded from outside. Strict CSP, no inline scripts.
 
 ```
-imtiaz/
+diwan/
   main.py        API, pages, auto-release scheduler, Beacon presence and voice
   db.py          schema, triggers, hash-chained audit log, demo seed
   templates/     one template per screen

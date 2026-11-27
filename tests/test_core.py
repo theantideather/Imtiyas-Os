@@ -3,12 +3,12 @@ import sqlite3
 import tempfile
 import time
 
-os.environ["IMTIAZ_DB"] = os.path.join(tempfile.mkdtemp(), "t.db")
+os.environ["DIWAN_DB"] = os.path.join(tempfile.mkdtemp(), "t.db")
 
 import pytest
 from fastapi.testclient import TestClient
 
-from imtiaz import db, main
+from diwan import db, main
 
 
 @pytest.fixture(scope="module")
