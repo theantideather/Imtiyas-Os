@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Beacon · Imtiaz OS{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/beacon.css">{% endblock %}
+{% block section %}<span data-t="beacon">Beacon</span> · concept hardware{% endblock %}
+{% block body %}
+<main class="bk" id="bk" data-room="{{ room_id }}">
+  <section class="bk-stage" aria-label="Beacon unit simulation">
+    <div class="unit st-free" id="unit">
+      <div class="cap"><span class="cam" title="Presence sensor"></span><span class="mics"><i></i><i></i><i></i><i></i></span></div>
+      <div class="glass">
+        <div class="holo" id="holo">
+          <svg class="figure" viewBox="0 0 200 260" aria-hidden="true">
+            <defs>
+              <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient>
+            </defs>
+            <circle cx="100" cy="78" r="40" fill="url(#hf)" />
+            <path d="M28 250c4-62 34-100 72-100s68 38 72 100z" fill="url(#hf)"/>
+            <ellipse class="mouth" cx="100" cy="98" rx="11" ry="2.5" fill="#000" fill-opacity=".35"/>
+          </svg>
+          <div class="holo-text">
+            <div class="h-room" id="h-room">&nbsp;</div>
+            <div class="h-state" id="h-state">&nbsp;</div>
+            <div class="h-time num" id="h-time"></div>
+          </div>
+          <div class="scan"></div>
+        </div>
+        <div class="bubble" id="bubble" hidden></div>
+      </div>
+      <div class="base">
+        <div class="ring"></div>
+        <div class="base-face"><img id="bk-qr" alt="Check-in code" width="46" height="46"><span class="nfc">NFC · tap badge</span></div>
+      </div>
+    </div>
+    <p class="t-cap bk-note">Concept rendering: a transparent column with a projected figure, sensors in the cap and a check-in code on the base.</p>
+  </section>
+
+  <section class="bk-ctl">
+    <h1 class="t-title1" id="bk-title">Beacon</h1>
+    <p class="t-foot">A door unit that sees how many people are in the room (a count, never an image), listens for a short set of commands, and shows the room status as light in the base ring.</p>
+
+    <div class="group-title">Presence sensor</div>
+    <div class="group">
+      <div class="cell"><div class="cell-main">People in the room</div><span class="num t-head" id="pc-v">0</span></div>
+      <div class="cell"><input type="range" min="0" max="12" value="0" id="pc" style="width:100%" aria-label="People in the room"></div>
+    </div>
+    <p class="group-foot">Someone present during check-in time checks the meeting in. An empty room ten minutes into a meeting ends it and frees the room.</p>
+
+    <div class="group-title">Voice</div>
+    <div class="group">
+      <div class="cell">
+        <div class="search" style="flex:1"><input id="vt" placeholder='Say "Hey Imtiaz, book for 30 minutes"' aria-label="Voice command"></div>
+        <button class="btn btn-gray btn-sm" id="mic" type="button" aria-label="Speak">Mic</button>
+        <button class="btn btn-fill btn-sm" id="send" type="button">Send</button>
+      </div>
+      <div class="cell chips" id="presets"></div>
+    </div>
+    <div class="group-title">Transcript</div>
+    <div class="group" id="log"><div class="cell muted">Nothing said yet.</div></div>
+
+    <div class="group-title">Hardware concept</div>
+    <div class="group spec">
+      <div class="cell"><div class="cell-main">Display</div><span class="cell-val">Transparent column with a projected figure</span></div>
+      <div class="cell"><div class="cell-main">Status light</div><span class="cell-val">Base ring, six colours</span></div>
+      <div class="cell"><div class="cell-main">Sensing</div><span class="cell-val">Head count on the unit, no images kept</span></div>
+      <div class="cell"><div class="cell-main">Audio</div><span class="cell-val">Microphone array, wake phrase on the unit</span></div>
+      <div class="cell"><div class="cell-main">Check-in</div><span class="cell-val">QR code and NFC badge tap</span></div>
+      <div class="cell"><div class="cell-main">Offline</div><span class="cell-val">Keeps the last state, dims, says when</span></div>
+    </div>
+    <p class="group-foot">This is a design direction, not a shipping device. The same API drives the 10-inch Android door panel today.</p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/beacon.js"></script>{% endblock %}

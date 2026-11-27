@@ -1,0 +1,7 @@
+# Netlify builds the static showcase from this repo. No settings needed in the Netlify UI.
+[build]
+  command = "python3 showcase/build.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"

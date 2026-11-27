@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Check in · Imtiaz OS{% endblock %}
+{% block body %}
+<main class="wrap" style="max-width:480px;padding-top:40px;text-align:center" id="ci" data-kind="{{ kind }}" data-rid="{{ rid }}">
+  <h1 class="t-title1" data-t="checkin">Check in</h1>
+  <p class="t-foot" id="ci-msg">Checking your booking here…</p>
+  <a class="btn btn-tint btn-pill" href="/app#bookings" data-t="my_bookings">My bookings</a>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/checkin.js"></script>{% endblock %}

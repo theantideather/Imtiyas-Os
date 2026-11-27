@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Door panel · Imtiaz OS{% endblock %}
+{% block bodyclass %}panel-body{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/panel.css">{% endblock %}
+{% block nav %}{% endblock %}
+{% block body %}
+<main class="pn" id="pn" data-room="{{ room_id }}">
+  <section class="pn-status" id="pn-status" aria-live="polite">
+    <div class="pn-top"><span id="pn-floor"></span><span class="pn-clock num" id="pn-clock"></span></div>
+    <div class="pn-mid">
+      <h1 class="pn-room" id="pn-room">&nbsp;</h1>
+      <div class="pn-state" id="pn-state">&nbsp;</div>
+      <div class="pn-detail" id="pn-detail"></div>
+    </div>
+    <div class="pn-actions" id="pn-actions"></div>
+    <div class="pn-offline" id="pn-offline" hidden></div>
+  </section>
+  <aside class="pn-side">
+    <div class="pn-side-h"><span data-t="today">Today</span><span class="num" id="pn-cap"></span></div>
+    <div id="pn-list" class="pn-list"></div>
+    <div class="pn-tl"><div class="tl" id="pn-tl"></div><div class="tl-scale" id="pn-scale"></div></div>
+    <div class="pn-qr"><img id="pn-qr" alt="" width="84" height="84"><div><div class="t-head" data-t="scan_to_checkin">Scan to check in</div><div class="t-cap" id="pn-eq"></div></div></div>
+    <button class="pn-issue" id="pn-issue" type="button" data-t="report_issue">Report a problem</button>
+  </aside>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/panel.js"></script>{% endblock %}
