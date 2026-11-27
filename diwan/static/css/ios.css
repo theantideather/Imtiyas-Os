@@ -1,27 +1,28 @@
+@import url("../fonts/satoshi.css");
 /* Diwan design system. Apple Human Interface Guidelines, applied to the web.
    Palette: Royal Army of Oman field colours (sand, olive, khaki) with royal accents
    (maroon and gold), all desaturated so the interface stays calm.
    System fonts only: nothing loads from outside the server. */
 
 :root {
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Arabic", "Geeza Pro", sans-serif;
-  --font-round: ui-rounded, "SF Pro Rounded", var(--font);
+  --font: "Satoshi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", sans-serif;
+  --font-round: "Satoshi", ui-rounded, -apple-system, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --bg: #f5f5f7;            /* desert sand, grouped background */
+  --bg: #f4f4f4;            /* desert sand, grouped background */
   --bg2: #ffffff;           /* parchment, cells and cards (never pure white) */
-  --bg3: #ececf0;
-  --fill: rgba(118,118,128,.12);
-  --fill2: rgba(118,118,128,.08);
-  --label: #1d1d1f;
-  --label2: rgba(60,60,67,.62);
-  --label3: rgba(60,60,67,.3);
-  --sep: rgba(60,60,67,.16);
-  --material: rgba(250,250,252,.8);
-  --tint: #7c3a4a;          /* royal maroon */
-  --tint-soft: rgba(124,58,74,.08);
-  --gold: #a8874d; --gold-ink: #7a6034;
-  --olive: #66704f; --khaki: #958d7c;
+  --bg3: #ececec;
+  --fill: rgba(35,18,18,.07);
+  --fill2: rgba(35,18,18,.04);
+  --label: #231212;
+  --label2: rgba(35,18,18,.6);
+  --label3: rgba(35,18,18,.28);
+  --sep: rgba(35,18,18,.1);
+  --material: rgba(244,244,244,.86);
+  --tint: #231212;          /* royal maroon */
+  --tint-soft: #e3e2f7;
+  --gold: #231212; --gold-ink: #231212;
+  --olive: #231212; --khaki: #958d7c;
 
   --green: #4f7d5f; --yellow: #c4a34f; --orange: #c07a3a; --red: #a5474f;
   --indigo: #6a7396; --purple: #6c5a86; --teal: #648a86; --gray: #8d877b; --pink: #9b7283;
@@ -36,12 +37,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #000000; --bg2: #1c1c1e; --bg3: #2c2c2e;
-    --fill: rgba(200,185,160,.14); --fill2: rgba(200,185,160,.08);
-    --label: #f2eee6; --label2: rgba(235,228,215,.6); --label3: rgba(235,228,215,.28);
-    --sep: rgba(200,185,160,.16); --material: rgba(24,22,19,.8);
-    --tint: #c88a99; --tint-soft: rgba(200,138,153,.14);
-    --gold: #c9ab70; --gold-ink: #c9ab70; --olive: #9aa57c; --khaki: #b0a68f;
+    --bg: #120a0a; --bg2: #231212; --bg3: #2e1d1d;
+    --fill: rgba(244,244,244,.1); --fill2: rgba(244,244,244,.06);
+    --label: #f4f4f4; --label2: rgba(244,244,244,.62); --label3: rgba(244,244,244,.3);
+    --sep: rgba(244,244,244,.12); --material: rgba(25,14,14,.86);
+    --tint: #e3e2f7; --tint-soft: rgba(227,226,247,.14);
+    --gold: #e3e2f7; --gold-ink: #e3e2f7; --olive: #e3e2f7; --khaki: #b0a68f;
     --green: #86a891; --yellow: #d3bf8c; --orange: #cfa17c; --red: #c28189;
     --indigo: #8f9ac4; --purple: #a393bf; --teal: #7fb0ab; --gray: #a39d90; --pink: #c48aa2;
     --pop: 0 8px 40px rgba(0,0,0,.5), 0 0 0 .5px rgba(255,240,210,.08);
@@ -49,12 +50,12 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #000000; --bg2: #1c1c1e; --bg3: #2c2c2e;
-  --fill: rgba(200,185,160,.14); --fill2: rgba(200,185,160,.08);
-  --label: #f2eee6; --label2: rgba(235,228,215,.6); --label3: rgba(235,228,215,.28);
-  --sep: rgba(200,185,160,.16); --material: rgba(24,22,19,.8);
-  --tint: #c88a99; --tint-soft: rgba(200,138,153,.14);
-  --gold: #c9ab70; --gold-ink: #c9ab70; --olive: #9aa57c; --khaki: #b0a68f;
+  --bg: #120a0a; --bg2: #231212; --bg3: #2e1d1d;
+  --fill: rgba(244,244,244,.1); --fill2: rgba(244,244,244,.06);
+  --label: #f4f4f4; --label2: rgba(244,244,244,.62); --label3: rgba(244,244,244,.3);
+  --sep: rgba(244,244,244,.12); --material: rgba(25,14,14,.86);
+  --tint: #e3e2f7; --tint-soft: rgba(227,226,247,.14);
+  --gold: #e3e2f7; --gold-ink: #e3e2f7; --olive: #e3e2f7; --khaki: #b0a68f;
   --green: #86a891; --yellow: #d3bf8c; --orange: #cfa17c; --red: #c28189;
   --indigo: #8f9ac4; --purple: #a393bf; --teal: #7fb0ab; --gray: #a39d90; --pink: #c48aa2;
   --pop: 0 8px 40px rgba(0,0,0,.5), 0 0 0 .5px rgba(255,240,210,.08);
@@ -316,3 +317,22 @@ button.cell:active, a.cell:active { background: var(--fill2); }
 .persona { border: 0; background: none; padding: 0; cursor: pointer; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; font-size: 13px; font-weight: 600; color: #fff; background: var(--olive); }
 .avatar.lg { width: 44px; height: 44px; font-size: 16px; }
+
+/* ---------- experiment: ink, lavender, grey, white + Satoshi */
+body { letter-spacing: -.01em; }
+.t-large, .t-title1, .t-title2 { font-weight: 900; letter-spacing: -.03em; }
+[dir="rtl"] .t-large, [dir="rtl"] .t-title1, [dir="rtl"] .t-title2 { letter-spacing: 0; font-weight: 700; }
+.btn, .btn-sm, .btn-xs { border-radius: 999px; }
+.btn-fill { background: #231212; color: #fff; }
+.btn-tint { background: #e3e2f7; color: #231212; }
+.btn-gray { background: transparent; box-shadow: inset 0 0 0 1.5px var(--label); }
+.icon-tile { background: #e3e2f7 !important; color: #231212 !important; opacity: 1; }
+.brand-mark { background: #231212; color: #e3e2f7; }
+.sidebar a[aria-current="page"] { background: #e3e2f7; color: #231212; }
+.sidebar a[aria-current="page"] svg, .sidebar a[aria-current="page"] .count { color: #231212; }
+.chip[aria-pressed="true"] { background: #231212; color: #fff; box-shadow: none; }
+.tabbar a[aria-current="page"] { color: #231212; }
+.avatar { background: #e3e2f7; color: #231212; }
+.badge.tint { background: #e3e2f7; color: #231212; }
+.kpi-v { font-weight: 900; }
+.plan .desk.mine rect { fill: #231212; stroke: #231212; }

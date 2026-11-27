@@ -1,7 +1,7 @@
 /* Beacon: holographic door unit (concept). Calm materials: smoked glass, warm ivory light. */
 .bk { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 28px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .bk { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: start; } .bk-stage { position: sticky; top: 68px; } }
-.bk-stage { --stage: #171613; background: radial-gradient(120% 70% at 50% 95%, #23211c 0%, var(--stage) 60%); border-radius: 26px; padding: 40px 16px 22px; display: flex; flex-direction: column; align-items: center; min-height: 600px; box-shadow: inset 0 0 0 1px rgba(214,196,160,.12); }
+.bk-stage { --stage: #231212; background: radial-gradient(120% 70% at 50% 95%, #3a2424 0%, var(--stage) 60%); border-radius: 26px; padding: 40px 16px 22px; display: flex; flex-direction: column; align-items: center; min-height: 600px; box-shadow: inset 0 0 0 1px rgba(214,196,160,.12); }
 .bk-note { color: rgba(235,228,215,.45); text-align: center; max-width: 360px; margin: 22px 0 0; font-size: 12px; line-height: 1.5; }
 
 .unit { --st: #4f7d5f; --glow: color-mix(in srgb, var(--st) 55%, #f3e6cc); width: 220px; display: flex; flex-direction: column; align-items: center; position: relative; }
@@ -64,3 +64,6 @@
 .msg.sys { align-self: center; background: none; color: var(--label2); font-size: 13px; padding: 2px; }
 .spec .cell-val { white-space: normal; text-align: end; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { .figure { animation: none; } }
+
+.mic.live { background: #231212; }
+.msg.me { background: #231212; color: #fff; }

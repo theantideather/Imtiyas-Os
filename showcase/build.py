@@ -84,6 +84,11 @@ shutil.copy2(ROOT / "diwan" / "static" / "icon.svg", DIST / "icon.svg")
   Cache-Control: public, max-age=604800
 """)
 
+import base64
+fonts = (HERE / "media" / "satoshi.css").read_text()
+fonts = re.sub(r"url\('(satoshi-\d+\.woff2)'\)", lambda m: "url('data:font/woff2;base64," + base64.b64encode((HERE / "media" / m.group(1)).read_bytes()).decode() + "')", fonts)
+css = css.replace('@import url("media/satoshi.css");', fonts)
+
 # Single-file artifact page (the publisher adds the document skeleton)
 ART.mkdir(exist_ok=True)
 (ART / "index.html").write_text(f"""<title>{TITLE}</title>
