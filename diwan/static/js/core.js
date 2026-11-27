@@ -36,7 +36,7 @@
       online: "Online", battery: "Battery", resolve: "Resolve", resolved: "Resolved", open: "Open",
       chain_ok: "Hash chain verified", chain_bad: "Hash chain broken at entry", entries: "entries",
       scan_to_checkin: "Scan to check in", print: "Print",
-      wo_hint: "Booked rooms are released if nobody checks in within", no_show: "no-shows",
+      wo_hint: "Booked rooms are released if nobody checks in within", no_show: "no-shows", list: "List", plan: "Plan",
     },
     ar: {
       app: "ديوان", staff: "تطبيق الموظفين", panel: "شاشة الباب", console: "لوحة الإدارة", beacon: "بيكون",
@@ -71,7 +71,7 @@
       online: "متصل", battery: "البطارية", resolve: "حل", resolved: "محلول", open: "مفتوح",
       chain_ok: "تم التحقق من سلسلة التجزئة", chain_bad: "انقطعت السلسلة عند السجل", entries: "سجلات",
       scan_to_checkin: "امسح لتسجيل الحضور", print: "طباعة",
-      wo_hint: "تُلغى الحجوزات إذا لم يُسجَّل الحضور خلال", no_show: "عدم حضور",
+      wo_hint: "تُلغى الحجوزات إذا لم يُسجَّل الحضور خلال", no_show: "عدم حضور", list: "قائمة", plan: "مخطط",
     },
   };
 
