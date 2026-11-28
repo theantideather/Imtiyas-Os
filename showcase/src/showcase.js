@@ -1,6 +1,7 @@
-/* Diwan showcase: English and Arabic, device tabs, videos that play only while visible. */
+/* Diwan site: English and Arabic, reveal on scroll, videos that play only while visible. */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
   const roots = { en: document.getElementById("lang-en"), ar: document.getElementById("lang-ar") };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -70,6 +71,16 @@
       if (e.isIntersecting && !v.closest("[hidden]")) play(v); else v.pause();
     }), { threshold: 0.25 });
     document.querySelectorAll("video[data-auto]").forEach((v) => io.observe(v));
+  }
+
+  // gentle reveal as sections scroll in
+  if ("IntersectionObserver" in window) {
+    const ro = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; ro.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach((el) => el.classList.add("in"));
   }
 
   let saved = null;

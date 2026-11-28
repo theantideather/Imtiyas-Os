@@ -46,7 +46,7 @@ head = f"""<meta charset="utf-8">
 <meta name="description" content="{DESC}">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
-<meta property="og:image" content="media/desk-staff.webp">
+<meta property="og:image" content="media/v2-photo-panel.webp">
 <title>{TITLE}</title>"""
 
 # Static site
@@ -86,7 +86,7 @@ shutil.copy2(ROOT / "diwan" / "static" / "icon.svg", DIST / "icon.svg")
 
 import base64
 fonts = (HERE / "media" / "satoshi.css").read_text()
-fonts = re.sub(r"url\('(satoshi-\d+\.woff2)'\)", lambda m: "url('data:font/woff2;base64," + base64.b64encode((HERE / "media" / m.group(1)).read_bytes()).decode() + "')", fonts)
+fonts = re.sub(r"url\('([a-z0-9-]+\.woff2)'\)", lambda m: "url('data:font/woff2;base64," + base64.b64encode((HERE / "media" / m.group(1)).read_bytes()).decode() + "')", fonts)
 css = css.replace('@import url("media/satoshi.css");', fonts)
 
 # Single-file artifact page (the publisher adds the document skeleton)

@@ -1,277 +1,151 @@
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top-ar"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#eadcc0" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v15"/><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0"/></svg></span>ديوان</a>
-    <nav aria-label="الأقسام">
-      <a href="#devices-ar" class="keep">الأجهزة</a><a href="#panels-ar">شاشات الأبواب</a><a href="#console-ar">لوحة الإدارة</a><a href="#demos-ar" class="keep">العروض</a><a href="#security-ar">الأمان</a><a href="#start-ar">التشغيل</a><a href="#faq-ar">الأسئلة</a>
-    </nav>
-    <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
-  </div>
-</header>
-
-<main id="top-ar">
-  <section class="hero center">
-    <div class="wrap">
-      <p class="eyebrow">القاعات · المكاتب · شاشات الأبواب · الأكشاك</p>
-      <h1 class="h-xl">كل قاعة في مكانها.<br>وكل مكتب له صاحبه.</h1>
-      <p class="lede">مخطط حيّ واحد يقف خلف كل شاشة في المبنى. يحجز الموظفون من هواتفهم، وتُظهر الأبواب ما يجري خلفها فعلًا، ويرى فريق المرافق أخيرًا أي القاعات تستحق مساحتها. يعمل على خادمك أنت، بالعربية والإنجليزية.</p>
-      <div class="btns">
-        <a class="btn btn-pri" href="#devices-ar">شاهد كل الأجهزة</a>
-        <a class="btn btn-sec" href="#demos-ar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>شاهد العروض</a>
-        <a class="btn btn-sec live-only" href="/app" hidden>افتح التطبيق</a>
-      </div>
-      <ul class="facts">
-        <li>بياناتك لا تغادر عُمان</li><li>الدخول الوطني عبر ثقة</li><li>جاهز خلال خمسة أسابيع</li><li>الحجز المزدوج مستحيل بالتصميم</li>
-      </ul>
-      <div class="family" aria-label="ديوان على حاسوب محمول وجهاز لوحي وهاتف">
-        <div class="laptop"><div class="lid"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/console-poster.jpg" src="media/console.mp4" aria-label="لوحة الإدارة على حاسوب محمول"></video></div></div><div class="base"></div></div>
-        <div class="tablet"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/tablet-poster.jpg" src="media/tablet.mp4" aria-label="تطبيق الموظفين على جهاز لوحي"></video></div></div>
-        <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/phone-poster.jpg" src="media/phone.mp4" aria-label="تطبيق الموظفين على هاتف"></video></div></div>
-      </div>
-      <div class="ground"></div>
+  <header class="hero tex" id="top-ar">
+    <div class="wrap nav">
+      <a class="brand" href="#top-ar" aria-label="ديوان"><span class="tile"><svg viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg></span><span class="wm-ar">ديوان</span><span class="sep"></span><span class="wm" lang="en">DIWAN</span></a>
+      <nav class="links" aria-label="الأقسام"><a href="#devices-ar">الأجهزة</a><a href="#book-ar">الحجز</a><a href="#panel-ar">شاشة الباب</a><a href="#security-ar">الأمان</a><a href="#film-ar">الفيلم</a></nav>
+      <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
     </div>
-  </section>
-
-  <section class="section center" id="devices-ar">
-    <div class="wrap">
-      <p class="eyebrow">على كل الأجهزة</p>
-      <h2 class="h-l">مخطط واحد. على كل شاشة.</h2>
-      <p class="lede">الهاتف للحجز، والجهاز اللوحي للتخطيط، وشاشة الباب للأبواب، والحاسوب لإدارة المكان. قواعد واحدة خلفها جميعًا. اختر جهازًا.</p>
-      <div class="chooser" role="tablist" aria-label="الأجهزة">
-        <button role="tab" aria-selected="true" aria-controls="p-phone-ar" id="t-phone-ar">الهاتف</button>
-        <button role="tab" aria-selected="false" aria-controls="p-tablet-ar" id="t-tablet-ar">الجهاز اللوحي</button>
-        <button role="tab" aria-selected="false" aria-controls="p-panel-ar" id="t-panel-ar">شاشة الباب</button>
-        <button role="tab" aria-selected="false" aria-controls="p-desktop-ar" id="t-desktop-ar">الحاسوب</button>
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <p class="kicker">إدارة مساحات العمل، مبنية لعُمان</p>
+        <h1>كل قاعة محسوبة. <em>وكل مكتب في مكانه.</em></h1>
+        <p class="lede">احجز قاعة اجتماعات من هاتفك، أو من الآيباد، أو من كشك الردهة، أو من الشاشة عند الباب. العربية أولًا، والإنجليزية بلمسة واحدة.</p>
+        <div class="ctas"><a class="btn gold" href="#film-ar">شاهد الفيلم</a><a class="btn ghost" href="#devices-ar">كل الشاشات</a></div>
+        <ul class="facts"><li>بياناتك لا تغادر عُمان</li><li>الدخول عبر ثقة</li><li>قاعة في أقل من دقيقة</li></ul>
       </div>
+      <div class="hero-art rv" aria-hidden="true">
+        <div class="ph b"><img src="media/v2-ph-home-ar.webp" alt="" width="786" height="1704"></div>
+        <div class="ph a"><img src="media/v2-ph-ticket2-ar.webp" alt="" width="786" height="1704"></div>
+      </div>
+    </div>
+    <div class="border"></div>
+  </header>
 
-      <div class="pane" role="tabpanel" id="p-phone-ar" aria-labelledby="t-phone-ar">
-        <div class="stage"><div class="phone"><div class="screen"><img src="media/phone-home-ar.webp" alt="الشاشة الرئيسية لتطبيق الموظفين بالعربية" width="780" height="1526"></div></div></div>
-        <div class="pane-copy">
-          <p class="eyebrow">الهاتف · أي متصفح</p>
-          <h3 class="h-l" style="font-size:clamp(28px,3.4vw,40px)">احجز قبل أن تصل إلى المصعد.</h3>
-          <p>كل الأقسام في متناول الإبهام. لمسة واحدة تحجز أصغر قاعة متاحة للثلاثين دقيقة القادمة. اختر مكتبك من المخطط، وسجّل حضورك من الممر، واعرف من حضر اليوم وأين يجلس.</p>
-          <ul class="list"><li>حجز سريع بلمسة، أو تصفية حسب الوقت وعدد الحضور والتجهيزات</li><li>اختيار المكتب مباشرة من المخطط الحي</li><li>تسجيل الحضور أو التمديد أو الإنهاء المبكر من الحجز نفسه</li><li>ابحث عن زميل، وادعُ زائرًا، وأبلغ عن شاشة معطلة</li></ul>
-          <ul class="spec"><li>آيفون وأندرويد</li><li>بلا متجر تطبيقات</li><li>الوضع الفاتح والداكن</li><li>العربية · English</li></ul>
+  <main>
+    <section class="sec" id="devices-ar">
+      <div class="wrap center rv">
+        <p class="kicker">تطبيق واحد على كل شاشة</p>
+        <h2>الهاتف، والآيباد، والكشك، وشاشة الباب.</h2>
+        <p class="lede">الحجوزات نفسها والقواعد نفسها على كل جهاز. القاعة التي تُحجز من الهاتف تظهر على بابها خلال ثوانٍ.</p>
+      </div>
+      <div class="wrap lineup">
+        <figure class="rv"><div class="ph"><img src="media/v2-ph-home-ar.webp" alt="ديوان على الهاتف" loading="lazy" width="786" height="1704"></div><figcaption><b>الهاتف</b><span>تطبيق الموظفين</span></figcaption></figure>
+        <figure class="rv"><div class="tab"><img src="media/v2-ipad-ar.webp" alt="ديوان على الآيباد" loading="lazy" width="1200" height="834"></div><figcaption><b>الآيباد</b><span>التخطيط والحجز</span></figcaption></figure>
+        <figure class="rv kiosk-fig"><div class="kiosk"><div class="head"><img src="media/v2-kiosk-ar.webp" alt="ديوان على كشك الردهة" loading="lazy" width="768" height="1024"></div><div class="col"></div><div class="stand"></div></div><figcaption><b>كشك الردهة</b><span>حجز مباشر</span></figcaption></figure>
+        <figure class="rv wall focus"><div class="wood"><img src="media/v2-panel-free-ar.webp" alt="شاشة الباب: القاعة متاحة" loading="lazy" width="1280" height="800"></div><figcaption><b>شاشة الباب</b><span>عند باب كل قاعة</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec alt" id="book-ar">
+      <div class="wrap center rv">
+        <p class="kicker">الحجز</p>
+        <h2>قاعة في أربع خطوات.</h2>
+        <p class="lede">سجّل الدخول، واختر الوقت، واختر القاعة المناسبة، ثم ادخل. أقل من دقيقة من البداية إلى النهاية.</p>
+      </div>
+      <div class="wrap steps">
+        <div class="step rv"><div class="ph"><img src="media/v2-ph-signin-ar.webp" alt="الدخول عبر ثقة" loading="lazy" width="786" height="1704"></div><div class="n">٠١</div><h3>الدخول عبر ثقة</h3><p>الهوية الرقمية الوطنية لسلطنة عُمان. وافق من هاتفك، أو مرّر بطاقتك الشخصية.</p></div>
+        <div class="step rv"><div class="ph"><img src="media/v2-ph-when-ar.webp" alt="اختيار اليوم والوقت" loading="lazy" width="786" height="1704"></div><div class="n">٠٢</div><h3>اختر الوقت</h3><p>اليوم ووقت البدء والمدة. ثم عدد الحضور وما تحتاجه القاعة.</p></div>
+        <div class="step rv"><div class="ph"><img src="media/v2-ph-rooms-ar.webp" alt="القاعات المتاحة والمناسبة" loading="lazy" width="786" height="1704"></div><div class="n">٠٣</div><h3>اختر القاعة المناسبة</h3><p>القاعات المتاحة والكافية فقط، الأنسب أولًا، مع المقاعد والطاولات والمساحة.</p></div>
+        <div class="step rv"><div class="ph"><img src="media/v2-ph-ticket2-ar.webp" alt="تذكرة الحجز مع رمز QR" loading="lazy" width="786" height="1704"></div><div class="n">٠٤</div><h3>ادخل</h3><p>تذكرتك تحمل رمز QR للباب. والقهوة العمانية والتمر والماء ضمن الطلب.</p></div>
+      </div>
+      <div class="wrap pair">
+        <div class="card rv"><div><h3>الأهمية والخصوصية</h3><p>حدّد الاجتماع: اعتيادي، أو مهم، أو عاجل وهام. وفعّل الاجتماع الخاص فيُخفى العنوان والحضور في كل مكان، حتى على شاشة الباب.</p><div class="chips"><span class="chip r">اعتيادي</span><span class="chip i">مهم</span><span class="chip c">عاجل وهام</span></div></div><div class="ph"><img src="media/v2-ph-confirm-ar.webp" alt="نجوم الأهمية وخيار الاجتماع الخاص" loading="lazy" width="786" height="1704"></div></div>
+        <div class="card rv"><div><h3>العربية أولًا</h3><p>العربية هي الأساس في كل شاشة، من اليمين إلى اليسار. والإنجليزية بلمسة واحدة، ولكل شخص اختياره.</p></div><div class="ph"><img src="media/v2-ph-welcome-en.webp" alt="شاشة الترحيب بالإنجليزية" loading="lazy" width="786" height="1704"></div></div>
+      </div>
+      <p class="wrap note">شاشات من النسخة التجريبية ببيانات افتراضية. الدخول عبر ثقة وPKI وNFC محاكى هنا، والاستخدام الفعلي يحتاج موافقة الجهات الوطنية المزوّدة.</p>
+    </section>
+
+    <section class="sec" id="panel-ar">
+      <div class="wrap split">
+        <figure class="photo rv"><img src="media/v2-photo-panel.webp" alt="موظف يحجز القاعة من الشاشة بجانب بابها" loading="lazy" width="1920" height="1086"><figcaption>صورة توضيحية</figcaption></figure>
+        <div class="rv">
+          <p class="kicker">شاشة الباب</p>
+          <h2>شاشة عند باب كل قاعة.</h2>
+          <p class="lede">يستطيع أي شخص أن يحجز القاعة مباشرة من عند بابها. واللون يخبرك بحالتها من آخر الممر.</p>
+          <ul class="ticks"><li>احجز، وسجّل الحضور، ومدّد، أو أنهِ مبكرًا، من عند الباب</li><li>تسجيل الحضور برمز QR أو بلمسة واحدة</li><li>الاجتماعات الخاصة تظهر فقط «اجتماع خاص»</li><li>العربية أو الإنجليزية، لكل شاشة على حدة</li></ul>
         </div>
       </div>
+      <div class="wrap states">
+        <figure class="rv"><div class="wood"><img src="media/v2-panel-free-ar.webp" alt="الشاشة: متاحة" loading="lazy" width="1280" height="800"></div><figcaption><i style="background:#0A786B"></i>متاحة <span>ادخل الآن</span></figcaption></figure>
+        <figure class="rv"><div class="wood"><img src="media/v2-panel-soon-ar.webp" alt="الشاشة: اجتماع قريب" loading="lazy" width="1280" height="800"></div><figcaption><i style="background:#D0B26C"></i>اجتماع قريب <span>للاستخدام القصير</span></figcaption></figure>
+        <figure class="rv"><div class="wood"><img src="media/v2-panel-busy-ar.webp" alt="الشاشة: مشغولة" loading="lazy" width="1280" height="800"></div><figcaption><i style="background:#560F12"></i>مشغولة <span>مدّد أو أنهِ مبكرًا</span></figcaption></figure>
+      </div>
+    </section>
 
-      <div class="pane" role="tabpanel" id="p-tablet-ar" aria-labelledby="t-tablet-ar" hidden>
-        <div class="stage"><div class="tablet"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/tablet-poster.jpg" src="media/tablet.mp4" aria-label="الحجز من المخطط على جهاز لوحي"></video></div></div></div>
-        <div class="pane-copy">
-          <p class="eyebrow">الجهاز اللوحي · آيباد وأندرويد</p>
-          <h3 class="h-l" style="font-size:clamp(28px,3.4vw,40px)">الطابق كله تحت إصبع واحد.</h3>
-          <p>على الجهاز اللوحي يصبح المخطط هو الواجهة. المس قاعة خضراء فتصبح لك. تنقّل بين الطوابق. ومفتاح واحد يحوّل كل القوائم والجداول والمخططات إلى العربية من اليمين إلى اليسار.</p>
-          <ul class="list"><li>حالات القاعة الست حية على المخطط</li><li>قائمة جانبية ونوافذ تنزلق في مكانها</li><li>العربية من اليمين إلى اليسار بلمسة</li><li>يصلح كشاشة استقبال أو شاشة لمنطقة فريق</li></ul>
-          <ul class="spec"><li>مصمم للمس</li><li>أفقي وعمودي</li><li>أرقام عربية أو غربية</li></ul>
-        </div>
+    <section class="sec alt" id="console-ar">
+      <div class="wrap rv">
+        <p class="kicker">لوحة الإدارة</p>
+        <h2>كل شيء موثّق.</h2>
+        <p class="lede">اعرف كيف تُستخدم القاعات فعلًا، وعدّل المخطط في مكانه، وأجب عن أي سؤال حول من حجز ماذا.</p>
       </div>
+      <div class="wrap console rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>diwan / console / reports</span></div><img src="media/v2-console-ar.webp" alt="التقارير: أكثر الساعات ازدحامًا والاستخدام لكل قاعة" loading="lazy" width="1600" height="1000"></div></div>
+      <div class="wrap three">
+        <div class="rv"><h3>الاستخدام الحقيقي</h3><p>أكثر الساعات ازدحامًا، والغياب عن الحجوزات، ومدى امتلاء كل قاعة حين يحضر الناس.</p></div>
+        <div class="rv"><h3>المخطط في مكانه</h3><p>انقل القاعات والمكاتب، وغيّر حجمها وأسماءها، باللغتين.</p></div>
+        <div class="rv"><h3>سجل لا يُعدَّل</h3><p>كل إجراء يُضاف ويُربط بما قبله، وأي تلاعب يظهر فور فتح السجل.</p></div>
+      </div>
+    </section>
 
-      <div class="pane" role="tabpanel" id="p-panel-ar" aria-labelledby="t-panel-ar" hidden>
-        <div class="stage">
-          <div class="scene" aria-label="شاشة باب مثبتة بجانب باب قاعة اجتماعات">
-            <div class="door"></div>
-            <div class="plaque">قاعة اجتماعات · الطابق ٣</div>
-            <div class="wallpanel"><div class="screen"><img src="media/panel-free-ar.webp" alt="شاشة باب بالعربية تعرض قاعة متاحة" width="1280" height="800"></div></div>
-          </div>
-        </div>
-        <div class="pane-copy">
-          <p class="eyebrow">شاشة الباب · جهاز أندرويد لوحي ١٠ بوصات</p>
-          <h3 class="h-l" style="font-size:clamp(28px,3.4vw,40px)">الأخضر يعني تفضّل بالدخول.</h3>
-          <p>مثبتة بجانب كل قاعة: لون تقرؤه من آخر الممر، وجدول اليوم، وأربعة أزرار تهم فعلًا (دخول فوري، تسجيل حضور، تمديد، إنهاء). وإذا انقطعت الشبكة تخفت الشاشة وتذكر متى تواصلت مع الخادم آخر مرة.</p>
-          <ul class="list"><li>ست حالات تتحدث كل ثانيتين</li><li>رمز QR لتسجيل الحضور من أي هاتف</li><li>لغتها الخاصة، تُضبط من لوحة الإدارة</li><li>بلّغ عن عطل دون أن تغادر الباب</li></ul>
-          <ul class="spec"><li>أي جهاز أندرويد ١٠ بوصات حديث</li><li>متصفح بوضع الكشك</li><li>إقران خلال دقائق</li></ul>
-        </div>
+    <section class="sec tex" id="security-ar">
+      <div class="wrap center rv">
+        <svg class="shield" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4L92 20V58C92 86 74 106 50 116C26 106 8 86 8 58V20Z" fill="rgba(255,255,255,.08)" stroke="#D0B26C" stroke-width="2"/><g transform="translate(22 30)" fill="none" stroke="#D0B26C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></g></svg>
+        <p class="kicker">الأمان والسيادة</p>
+        <h2>بياناتك لا تغادر عُمان.</h2>
+        <p class="lede">يعمل ديوان بالكامل على خوادمكم، داخل شبكتكم، للمؤسسات التي لا يجوز أن تغادر بياناتها المبنى.</p>
       </div>
+      <div class="wrap grid6">
+        <div class="rv"><h3>خوادمكم وشبكتكم</h3><p>جهاز افتراضي واحد في مركز بياناتكم، مع نسخ احتياطي ليلي إلى وحدات تخزينكم.</p></div>
+        <div class="rv"><h3>لا شيء من الخارج</h3><p>لا سحابة للمورّد، ولا قياسات عن بُعد، ولا سكربتات أو خطوط خارجية. يُثبَّت من حزمة دون اتصال.</p></div>
+        <div class="rv"><h3>كل إجراء موثّق</h3><p>سجل تدقيق يكشف أي تلاعب، جاهز للإرسال إلى أنظمة المراقبة الأمنية لديكم. وقاعدة البيانات نفسها ترفض الحجز المزدوج.</p></div>
+        <div class="rv"><h3>الدخول الوطني <span class="tag">مخطط له</span></h3><p>ثقة، ومع PKI على البطاقة الشخصية أو الشريحة بديلًا، والرقم العسكري. والصلاحيات يتحقق منها الخادم.</p></div>
+        <div class="rv"><h3>دعم بلا باب خلفي</h3><p>دعم داخل السلطنة عبر فريق تقنية المعلومات لديكم. لا نملك وصولًا عن بُعد ولا نتلقى بياناتكم.</p></div>
+        <div class="rv"><h3>مراجعة وتعزيز مستمران</h3><p>مراجعات أمنية دورية، وتحديثات تحصين كلما تغيّرت التهديدات، يثبّتها فريقكم على خوادمكم.</p></div>
+      </div>
+    </section>
 
-      <div class="pane" role="tabpanel" id="p-desktop-ar" aria-labelledby="t-desktop-ar" hidden>
-        <div class="stage"><div class="browser" style="width:100%"><div class="bar"><i></i><i></i><i></i><span>/console#reports</span></div><div class="screen"><img src="media/desk-reports-ar.webp" alt="تقارير لوحة الإدارة بالعربية" width="1600" height="1000"></div></div></div>
-        <div class="pane-copy">
-          <p class="eyebrow">الحاسوب · لوحة الإدارة</p>
-          <h3 class="h-l" style="font-size:clamp(28px,3.4vw,40px)">اعرف ما يستخدمه المبنى فعلًا.</h3>
-          <p>يحصل فريقا المرافق وتقنية المعلومات على الإشغال الحي، ومخطط بالسحب والإفلات، والموافقات، وقواعد الحجز، وحالة الشاشات، والتقارير. وكل تغيير يُسجَّل في سجل تدقيق لا يستطيع التطبيق نفسه تعديله.</p>
-          <ul class="list"><li>نسبة الاستخدام وعدم الحضور وملاءمة القاعة، مع خريطة حرارية لأيام الأسبوع وساعاته</li><li>اسحب القاعات لتحريكها، واسحب الزاوية لتغيير حجمها</li><li>موافقات للقاعات الكبيرة، وتغييرات القواعد موثقة</li><li>ملصقات QR جاهزة للطباعة، وتصدير CSV للمالية</li></ul>
-          <ul class="spec"><li>أي متصفح حاسوب</li><li>أدوار: موظف، مدير، مسؤول</li></ul>
-        </div>
+    <section class="sec" id="film-ar">
+      <div class="wrap center rv">
+        <p class="kicker">شاهد</p>
+        <h2>ديوان في دقيقتين ونصف.</h2>
+        <p class="lede">كل الشاشات، ثم الدخول وحجز قاعة من البداية إلى النهاية.</p>
       </div>
-    </div>
-  </section>
+      <div class="wrap films">
+        <figure class="rv"><video controls playsinline preload="none" poster="media/v2-film-ar.jpg" src="media/v2-film-ar.mp4"></video><figcaption>العربية</figcaption></figure>
+        <figure class="rv"><video controls playsinline preload="none" poster="media/v2-film-en.jpg" src="media/v2-film-en.mp4"></video><figcaption>English <span>· الإنجليزية</span></figcaption></figure>
+      </div>
+    </section>
 
-  <section class="section band" id="phone-ar">
-    <div class="wrap">
-      <p class="eyebrow">على الهاتف</p>
-      <h2 class="h-l">ست شاشات. هذا هو تطبيق الموظفين كله.</h2>
-      <p class="lede">شاشات حقيقية ببيانات تجريبية، دون تجميل.</p>
-      <div class="strip">
-        <figure><div class="phone"><div class="screen"><img src="media/phone-home-ar.webp" alt="الشاشة الرئيسية" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>الرئيسية</strong>اجتماعك القادم، والحجز بلمسة، وحال الطابق الآن.</figcaption></figure>
-        <figure><div class="phone"><div class="screen"><img src="media/phone-rooms-ar.webp" alt="القاعات المتاحة" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>القاعات</strong>القاعات المناسبة فقط، الأصغر أولًا والمفضلة في الأعلى.</figcaption></figure>
-        <figure><div class="phone"><div class="screen"><img src="media/phone-sheet-ar.webp" alt="نافذة الحجز" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>نافذة الحجز</strong>عدد الحضور والتكرار والضيافة والتجهيزات في مكان واحد.</figcaption></figure>
-        <figure><div class="phone"><div class="screen"><img src="media/phone-desks-ar.webp" alt="مخطط المكاتب" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>المكاتب</strong>بجانب النافذة أو مكتب وقوف، تختاره من المخطط.</figcaption></figure>
-        <figure><div class="phone"><div class="screen"><img src="media/phone-people-ar.webp" alt="الزملاء" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>الزملاء</strong>من حضر، وعلى أي مكتب، ومن في اجتماع.</figcaption></figure>
-        <figure><div class="phone"><div class="screen"><img src="media/phone-bookings-ar.webp" alt="حجوزاتي" loading="lazy" width="780" height="1526"></div></div><figcaption><strong>الحجوزات</strong>سجّل حضورك أو مدّد أو ألغِ دون بحث.</figcaption></figure>
+    <section class="sec alt" id="rollout-ar">
+      <div class="wrap rv">
+        <p class="kicker">التشغيل</p>
+        <h2>جاهز خلال خمسة أسابيع.</h2>
+        <p class="lede">نثبّت ديوان مع فريق تقنية المعلومات لديكم، على خوادمكم، بمخططاتكم وقواعدكم. وشيء ملموس في نهاية كل أسبوع.</p>
       </div>
-      <div class="pair">
-        <figure><div class="tablet"><div class="screen"><img src="media/tablet-plan-ar.webp" alt="حجز القاعات من المخطط على جهاز لوحي" loading="lazy" width="1600" height="1112"></div></div><figcaption><strong>الجهاز اللوحي: القاعات على المخطط</strong>اختر الوقت فتختفي القاعات غير المتاحة.</figcaption></figure>
-        <figure><div class="tablet"><div class="screen"><img src="media/tablet-desks-ar.webp" alt="حجز المكاتب على جهاز لوحي" loading="lazy" width="1600" height="1112"></div></div><figcaption><strong>الجهاز اللوحي: المكاتب</strong>مناطق الفرق، ومكاتب الوقوف، ومكتبك بلون مميز.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="panels-ar">
-    <div class="wrap">
-      <p class="eyebrow">شاشات الأبواب</p>
-      <h2 class="h-l">اقرأ حال القاعة من آخر الممر.</h2>
-      <p class="lede">ست حالات بالألوان نفسها على كل باب وطابق ومبنى. لا أحد يطرق الباب ليعرف.</p>
-      <div class="states">
-        <figure><div class="mini"><img src="media/panel-free-ar.webp" alt="شاشة: متاحة" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-free)"></i><strong>متاحة</strong> ادخل الآن</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-soon-ar.webp" alt="شاشة: اجتماع قريب" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-soon)"></i><strong>اجتماع قريب</strong> لجلسات قصيرة فقط</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-checkin-ar.webp" alt="شاشة: بانتظار تسجيل الحضور" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-checkin)"></i><strong>بانتظار الحضور</strong> سجّل أو تُتاح للغير</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-busy-ar.webp" alt="شاشة: مشغولة" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-busy)"></i><strong>مشغولة</strong> مدّد أو أنهِ مبكرًا</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-prep-ar.webp" alt="شاشة: قيد التجهيز" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-prep)"></i><strong>قيد التجهيز</strong> ضيافة أو صوت وصورة</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-closed-ar.webp" alt="شاشة: مغلقة" loading="lazy" width="1280" height="800"></div><figcaption><i class="dot" style="background:var(--s-closed)"></i><strong>مغلقة</strong> خارج الدوام أو للصيانة</figcaption></figure>
-      </div>
-      <div class="pair">
-        <figure><div class="mini"><img src="media/panel-offline-ar.webp" alt="شاشة خافتة بعد انقطاع الاتصال" loading="lazy" width="1280" height="800"></div><figcaption><strong>لا تتظاهر أبدًا</strong>عند انقطاع الاتصال تخفت الشاشة، وتحتفظ بآخر حالة معروفة، وتذكر متى تواصلت مع الخادم آخر مرة.</figcaption></figure>
-        <figure><div class="mini"><img src="media/panel-free.webp" alt="شاشة باب بالإنجليزية" loading="lazy" width="1280" height="800"></div><figcaption><strong>لكل باب لغته</strong>تُضبط شاشة بشاشة من لوحة الإدارة. هذه تعمل بالإنجليزية.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="console-ar">
-    <div class="wrap">
-      <p class="eyebrow">لوحة الإدارة</p>
-      <h2 class="h-l">كفى جدالًا حول قاعات الاجتماعات.</h2>
-      <p class="lede">كل حجز وتسجيل حضور وغياب موثَّق. نسبة الاستخدام لم تعد وجهة نظر.</p>
-      <div class="trio">
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/console#floorplan</span></div><div class="screen"><img src="media/desk-editor-ar.webp" alt="محرر المخطط" loading="lazy" width="1600" height="1000"></div></div><figcaption><strong>محرر المخطط</strong>حرّك القاعات والمكاتب وغيّر حجمها وأسماءها، باللغتين.</figcaption></figure>
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/console#reports</span></div><div class="screen"><img src="media/desk-reports-ar.webp" alt="التقارير والخريطة الحرارية" loading="lazy" width="1600" height="1000"></div></div><figcaption><strong>التقارير</strong>ساعات الذروة، والغياب، وقاعات الاثني عشر مقعدًا التي تستضيف عادة ثلاثة.</figcaption></figure>
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/console#audit</span></div><div class="screen"><img src="media/desk-audit-ar.webp" alt="سجل التدقيق" loading="lazy" width="1600" height="1000"></div></div><figcaption><strong>سجل التدقيق</strong>إضافة فقط، ومتسلسل بالتجزئة. أي عبث يظهر لحظة فتحه.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" id="demos-ar">
-    <div class="wrap">
-      <p class="eyebrow">شاهده يعمل</p>
-      <h2 class="h-l">أربع شاشات، أربعة تسجيلات.</h2>
-      <p class="lede">تسجيلات دون تعديل لهذا الإصدار ببيانات تجريبية، بالواجهة الإنجليزية. ما تراه هو ما يُسلَّم.</p>
-      <div class="demos">
-        <figure class="d-third"><div class="vid tall"><video controls muted playsinline preload="none" poster="media/phone-poster.jpg" src="media/phone.mp4"></video></div><figcaption><strong>الهاتف <span class="len">0:24</span></strong>حجز سريع، واجتماع باسمه، ومكتب، ثم البحث عن زميل.</figcaption></figure>
-        <figure class="d-third"><div class="vid"><video controls muted playsinline preload="none" poster="media/tablet-poster.jpg" src="media/tablet.mp4"></video></div><figcaption><strong>الجهاز اللوحي <span class="len">0:20</span></strong>الحجز من المخطط، ثم تحويل التطبيق كله إلى العربية.</figcaption></figure>
-        <figure class="d-third"><div class="vid"><video controls muted playsinline preload="none" poster="media/panel-poster.jpg" src="media/panel.mp4"></video></div><figcaption><strong>شاشة الباب <span class="len">0:25</span></strong>دخول فوري، وتمديد، وإنهاء مبكر، وتسجيل حضور، ثم قطع الشبكة.</figcaption></figure>
-        <figure class="d-wide"><div class="vid"><video controls muted playsinline preload="none" poster="media/console-poster.jpg" src="media/console.mp4"></video></div><figcaption><strong>لوحة الإدارة <span class="len">0:22</span></strong>نظرة عامة، وتقارير، وقاعة تُسحب على المخطط، وموافقة، وسلسلة التدقيق.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="why-ar">
-    <div class="wrap">
-      <p class="eyebrow">لماذا ديوان</p>
-      <h2 class="h-l">ثلاثة صداعات مكتبية، تنتهي من اليوم الأول.</h2>
-      <div class="rows three">
-        <div><h3>الحجوزات الوهمية</h3><p>الحجز الذي لا يُسجَّل حضوره خلال عشر دقائق يُلغى. شاشة الباب، أو ملصق QR، أو التطبيق، كلها تُحسب حضورًا.</p></div>
-        <div><h3>أبواب لا تقول الحقيقة</h3><p>تتحدث الشاشات كل ثانيتين، وتقولها بوضوح حين ينقطع الاتصال بدل أن تبقى خضراء قديمة.</p></div>
-        <div><h3>تجهيزات مبنية على الحدس</h3><p>الاستخدام والغياب وملاءمة القاعات تأتي من السجلات، فيُخطَّط التجديد القادم على أدلة.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" id="security-ar">
-    <div class="wrap">
-      <p class="eyebrow">الأمان والسيادة</p>
-      <h2 class="h-l">بياناتك لا تغادر عُمان.</h2>
-      <p class="lede">يعمل ديوان بالكامل على خوادمكم، داخل شبكتكم، وهو مبني للمؤسسات التي لا يجوز أن تغادر بياناتها المبنى. دخولكم، وشهاداتكم، ونسخكم الاحتياطية، وسجل لكل تغيير، وأمان يُراجَع ويُعزَّز باستمرار.</p>
-      <div class="rows two">
-        <div><h3>لا شيء يغادر المبنى</h3><p>لا سحابة للمورّد، ولا قياسات عن بُعد، ولا سكربتات أو خطوط خارجية. الاتصال الخارجي الوحيد هو مصافحة الدخول مع خدمة الهوية الوطنية.</p></div>
-        <div><h3>الدخول الوطني <span class="tag">مخطط له</span></h3><p>يدخل الموظفون عبر ثقة، الهوية الرقمية الوطنية لسلطنة عُمان، ومع PKI على البطاقة الشخصية أو الشريحة بديلًا، أو بالرقم العسكري. ثلاثة أدوار يتحقق منها الخادم، وحساب مسؤول محلي للطوارئ.</p></div>
-        <div><h3>كل تغيير موثَّق</h3><p>سجل تدقيق بالإضافة فقط لا يستطيع التطبيق تعديله، جاهز للإرسال إلى نظام SIEM لديك. وقاعدة البيانات نفسها ترفض الحجز المزدوج، فلا يستطيع أي خلل في التطبيق إنشاءه.</p></div>
-        <div><h3>محصّن ومختبَر باستقلالية <span class="tag">مخطط له</span></h3><p>HTTPS بشهادتك، وسياسة أمان محتوى صارمة، وأسرار مُجزّأة. اختبار اختراق مستقل قبل التشغيل وتقريره كاملًا بين يديك، وقائمة مكونات برمجية مع كل إصدار.</p></div>
-        <div><h3>مراجعة وتعزيز مستمران</h3><p>نراجع أمان ديوان بشكل دوري، ونُصدر تحديثات التحصين كلما تغيّرت التهديدات، تصلكم عبر فريق تقنية المعلومات وتُثبَّت على خوادمكم.</p></div>
-        <div><h3>دعم بلا باب خلفي</h3><p>يتم الدعم عبر فريق تقنية المعلومات لديك، في الموقع أو ومسؤولك أمام لوحة المفاتيح. لا نملك وصولًا عن بُعد ولا نتلقى أي بيانات.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="arabic-ar">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">العربية</p>
-        <h2 class="h-l">العربية أولًا، لا لاحقًا.</h2>
-        <p class="lede">كل تخطيط بُني ليُعكس منذ البداية: التنقل، والجداول، والجداول الزمنية، والمخططات، والرسوم البيانية. لكل شاشة باب لغتها، ولكل شخص لغته التي تتبعه على كل جهاز.</p>
-        <ul class="list"><li>تخطيط حقيقي من اليمين إلى اليسار على كل شاشة</li><li>أرقام عربية أو غربية، حسب كل شخص</li><li>شاشات الأبواب تُضبط على العربية أو الإنجليزية واحدة واحدة</li><li>خطوط النظام فقط، لا شيء يُحمَّل من الخارج</li></ul>
-      </div>
-      <figure style="margin:0"><div class="mini"><img src="media/panel-busy-ar.webp" alt="شاشة باب بالعربية" loading="lazy" width="1280" height="800"></div></figure>
-    </div>
-  </section>
-
-  <section class="section band" id="deploy-ar">
-    <div class="wrap">
-      <p class="eyebrow">النشر والتشغيل</p>
-      <h2 class="h-l">خادم واحد. حزمة واحدة. عشر دقائق.</h2>
-      <p class="lede">يثبّته فريق تقنية المعلومات لديك ويشغّله. لن يحتاجوا إلينا.</p>
-      <div class="rows three">
-        <div><h3>الخادم</h3><p>جهاز افتراضي لينكس واحد: ٤ معالجات، ٨ جيجابايت ذاكرة، ١٠٠ جيجابايت تخزين، يكفي ٣٬٠٠٠ شخص و٣٠٠ قاعة و٣٬٠٠٠ مكتب و١٥٠ شاشة. اليوم هو خدمة بايثون واحدة وملف قاعدة بيانات واحد.</p></div>
-        <div><h3>التثبيت <span class="tag">مخطط له</span></h3><p>تحقق من البصمة، وشغّل المثبّت، وأجب عن بضعة أسئلة. الخادم لا يحتاج الإنترنت أبدًا.</p></div>
-        <div><h3>التحديثات <span class="tag">مخطط له</span></h3><p>ضع الحزمة التالية وأعد التشغيل. أقل من ١٥ دقيقة، مع نسخة احتياطية تلقائية أولًا وطريق للعودة عند الحاجة.</p></div>
-        <div><h3>النسخ الاحتياطي</h3><p>كل ليلة، وتُحفظ ١٤ يومًا على تخزينك، مع تدريب على الاستعادة. ويمكن لجهاز ثانٍ أن يتولى العمل خلال نحو ٣٠ دقيقة.</p></div>
-        <div><h3>المراقبة</h3><p>نقطة فحص واحدة لأدواتك تغطي التطبيق وقاعدة البيانات والمجدول وأي شاشة منقطعة. وأحداث الأمان تُرسل إلى SIEM لديك.</p></div>
-        <div><h3>الشهادات</h3><p>شهادة TLS الخاصة بك من جهة عامة أو داخلية. التجديد نسخ ملف وإعادة تشغيل.</p></div>
-        <div><h3>الشاشات</h3><p>أي جهاز أندرويد لوحي حديث في متصفح بوضع الكشك. نحو عشر دقائق لكل باب باتباع قائمة تحقق.</p></div>
-        <div><h3>الدعم</h3><p>داخل البلد، عبر فريقك: جهة اتصال مسماة، وأوقات استجابة حسب الخطورة، ولا وصول عن بُعد.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="start-ar">
-    <div class="wrap">
-      <p class="eyebrow">البدء</p>
-      <h2 class="h-l">جاهز خلال خمسة أسابيع. وشيء تراه كل أسبوع.</h2>
-      <p class="lede">نثبّته مع فريق تقنية المعلومات لديك، على خادم في مركز بياناتك، بمخططات طوابقك وقواعدك.</p>
-      <ol class="weeks">
-        <li><strong>الأسبوع ١</strong><span>الخادم يعمل، والدخول متصل، والمباني والطوابق مُدخلة.</span></li>
-        <li><strong>الأسبوع ٢</strong><span>المخططات مرسومة، وكل قاعة ومكتب مسمّى باللغتين.</span></li>
-        <li><strong>الأسبوع ٣</strong><span>القواعد والموافقات مضبوطة، وأول الشاشات تعمل في طابق تجريبي.</span></li>
-        <li><strong>الأسبوع ٤</strong><span>كل الشاشات مقترنة، والملصقات على الأبواب، والموظفون مدرَّبون.</span></li>
-        <li><strong>الأسبوع ٥</strong><span>اعتماد وفق سيناريوهات اختبار مكتوبة، ثم التشغيل. والأسبوع السادس احتياطي.</span></li>
+      <ol class="wrap weeks">
+        <li class="rv"><b>الأسبوع ١</b>تشغيل الخادم، وربط الدخول، وإدخال المباني والطوابق.</li>
+        <li class="rv"><b>الأسبوع ٢</b>رسم المخططات، وتسمية كل قاعة ومكتب باللغتين.</li>
+        <li class="rv"><b>الأسبوع ٣</b>ضبط القواعد والموافقات، وأول الشاشات على طابق تجريبي.</li>
+        <li class="rv"><b>الأسبوع ٤</b>ربط كل الشاشات، وملصقات QR على الأبواب، وتدريب الموظفين.</li>
+        <li class="rv"><b>الأسبوع ٥</b>الاعتماد وفق سيناريوهات اختبار مكتوبة، ثم التشغيل.</li>
       </ol>
-      <h3 class="h-m" style="margin-top:44px">ما تستلمه</h3>
-      <ul class="list">
-        <li>نظام عامل، مثبّت ومضبوط ومعتمد وفق سيناريوهات مكتوبة</li>
-        <li>الشيفرة المصدرية كاملة، والمثبّت دون اتصال، وكل التحديثات القادمة</li>
-        <li>دليل المسؤول، وأدلة التشغيل، ودليل موظف من صفحة واحدة بالعربية والإنجليزية، وتدريب مسجَّل</li>
-        <li>تقرير اختبار اختراق مستقل وقائمة مكونات برمجية</li>
-        <li>اثنا عشر شهرًا من الضمان والدعم داخل البلد بأوقات استجابة حسب الخطورة</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="section band" id="faq-ar">
-    <div class="wrap">
-      <p class="eyebrow">أسئلة</p>
-      <h2 class="h-l">أول ما يسأله المشترون.</h2>
-      <p class="lede">إجابات قصيرة لتقنية المعلومات والمرافق والمشتريات.</p>
-      <div class="faq">
-        <details><summary>هل يعمل دون إنترنت؟</summary><p>نعم. يُثبَّت من حزمة دون اتصال، والخادم لا يحتاج الإنترنت أبدًا. الاتصال الخارجي الوحيد هو مصافحة الدخول، والمواقع التي لا تسمح بأي اتصال تستخدم حسابات محلية.</p></details>
-        <details><summary>أين بياناتنا بالضبط؟</summary><p>في قاعدة بيانات واحدة على جهاز افتراضي في مركز بياناتك، بنسخة احتياطية كل ليلة على تخزينك. لا شيء يُخزَّن أو يُعالَج في أي مكان آخر.</p></details>
-        <details><summary>هل يدخل الموظفون بحساباتهم الحالية؟</summary><p>مخطط له: ثقة، الهوية الرقمية الوطنية لسلطنة عُمان، ومع PKI على البطاقة الشخصية أو الشريحة بديلًا، والرقم العسكري لغيرهم. والنسخة التجريبية تتنقل بين الشخصيات.</p></details>
-        <details><summary>ماذا يحدث إذا فقدت شاشة الباب الشبكة؟</summary><p>تخفت، وتستمر في عرض آخر حالة معروفة، وتذكر وقتها. لا تخمّن أبدًا، وتعود للاتصال من تلقاء نفسها.</p></details>
-        <details><summary>ما الأجهزة التي نحتاجها؟</summary><p>جهاز أندرويد لوحي ١٠ بوصات حديث في حامل جداري لكل باب، وجهاز افتراضي لينكس واحد (٤ معالجات، ٨ جيجابايت، ١٠٠ جيجابايت). لا أجهزة خاصة ولا متجر تطبيقات.</p></details>
-        <details><summary>هل العربية كاملة؟</summary><p>نعم. كل شاشة بتخطيط حقيقي من اليمين إلى اليسار، بأرقام عربية أو غربية، ويمكن لكل شاشة باب أن تعمل بلغتها.</p></details>
-        <details><summary>كم يستغرق حتى التشغيل؟</summary><p>نحو خمسة أسابيع من التوقيع، مع عرض عملي في نهاية كل أسبوع، وأسبوع سادس احتياطي.</p></details>
-        <details><summary>من يقدم الدعم، وهل يطّلع على بياناتنا؟</summary><p>دعم داخل البلد عبر فريقك، بأوقات استجابة حسب الخطورة. لا نملك وصولًا عن بُعد ولا نتلقى بياناتك أبدًا.</p></details>
-        <details><summary>على أي أجهزة يعمل؟</summary><p>آيفون وآيباد وأندرويد عبر المتصفح، وأي متصفح حاسوب للوحة الإدارة، وأجهزة أندرويد ١٠ بوصات على الأبواب، وكشك في الردهة يشغّل التطبيق نفسه في متصفحه.</p></details>
+    <section class="sec" id="faq-ar">
+      <div class="wrap center rv"><p class="kicker">أسئلة</p><h2>إجابات مختصرة.</h2></div>
+      <div class="wrap faq">
+        <details><summary>هل يحتاج إلى الإنترنت؟</summary><p>لا. يُثبَّت من حزمة دون اتصال، ولا يحتاج الخادم إلى الإنترنت. الاتصال الخارجي الوحيد هو مصافحة الدخول مع خدمة الهوية الوطنية.</p></details>
+        <details><summary>أين بياناتنا بالضبط؟</summary><p>في قاعدة بيانات واحدة على جهاز افتراضي في مركز بياناتكم، مع نسخ احتياطي ليلي إلى وحدات تخزينكم. لا تُخزَّن ولا تُعالَج في أي مكان آخر.</p></details>
+        <details><summary>ما الأجهزة التي نحتاجها؟</summary><p>جهاز لوحي ١٠ بوصات في إطار جداري لكل باب، وأي متصفح على الهاتف أو الآيباد أو الحاسوب للموظفين، وكشك في الردهة اختياريًا، وجهاز افتراضي لينكس واحد (٤ معالجات، ٨ جيجابايت، ١٠٠ جيجابايت).</p></details>
+        <details><summary>ماذا يحدث إذا فقدت شاشة الباب الاتصال؟</summary><p>تخفت إضاءتها، وتبقى على آخر حالة معروفة مع وقتها، وتعيد الاتصال بنفسها.</p></details>
         <details><summary>هل يمكن لشخصين حجز القاعة نفسها في الوقت نفسه؟</summary><p>لا. قاعدة البيانات ترفض أي تداخل، فلا يمكن للمستين في الثانية نفسها أن تنجحا معًا.</p></details>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="section center" id="try-ar">
-    <div class="wrap">
-      <h2 class="h-l">شغّله بنفسك بأمرين.</h2>
-      <p class="lede">أي جهاز فيه بايثون يشغّل التطبيق كاملًا ببيانات تجريبية: تطبيق الموظفين، وشاشات الأبواب، ولوحة الإدارة، جنبًا إلى جنب.</p>
-      <div class="run"><span>$</span> pip install -r requirements.txt<br><span>$</span> ./run.sh<br><span>→</span> http://localhost:8000</div>
-      <div class="btns live-only" hidden>
-        <a class="btn btn-pri" href="/app">تطبيق الموظفين</a><a class="btn btn-sec" href="/panel">شاشة الباب</a><a class="btn btn-sec" href="/console">لوحة الإدارة</a>
-      </div>
+  <footer class="tex foot">
+    <div class="border" style="margin-top:-70px;margin-bottom:56px"></div>
+    <div class="wrap row">
+      <a class="brand" href="#top-ar" aria-label="ديوان"><span class="tile"><svg viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg></span><span class="wm-ar">ديوان</span><span class="sep"></span><span class="wm" lang="en">DIWAN</span></a>
+      <p>القاعات والمكاتب وشاشات الأبواب، على خوادمكم في عُمان.</p>
+      <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
     </div>
-  </section>
-</main>
-<footer><div class="wrap"><span>ديوان · القاعات والمكاتب والأبواب، تُدار من خادمك</span><a href="#devices-ar">الأجهزة</a><a href="#demos-ar">العروض</a><a href="#faq-ar">الأسئلة</a></div></footer>
+  </footer>
