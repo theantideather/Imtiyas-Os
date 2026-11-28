@@ -1,28 +1,28 @@
 @import url("media/satoshi.css");
 /* Diwan showcase.
    Layout: one calm column of sections, each built around a real device frame showing the real app.
-   Palette: Royal Army of Oman sand and olive, royal maroon and gold, all kept quiet. */
+   Palette (5 colours): main green #0A786B, pale sage #EEF1F0, teal #187373, gold #D0B26C, maroon #560F12. */
 :root {
-  --paper: #f4f4f4;
+  --paper: #EEF1F0;
   --card: #ffffff;
-  --sunk: #ececec;
-  --ink: #231212;
-  --muted: rgba(35,18,18,.62);
-  --faint: rgba(35,18,18,.34);
-  --line: rgba(35,18,18,.12);
-  --maroon: #231212;
-  --maroon-soft: #e3e2f7;
-  --gold: #231212;
-  --gold-ink: rgba(35,18,18,.62);
-  --olive: #231212;
-  --night: #231212;
-  --night-2: #2e1d1d;
-  --on-night: #efe9df;
-  --on-night-muted: rgba(239,233,223,.62);
-  --bezel: #1a0e0e;
-  --wall: #e3e2f7;
-  --door: #c9c6e4;
-  --s-free: #4f7d5f; --s-soon: #c4a34f; --s-checkin: #c07a3a; --s-busy: #a5474f; --s-prep: #6c5a86; --s-closed: #8d877b;
+  --sunk: #e2e8e6;
+  --ink: #13211f;
+  --muted: rgba(19,33,31,.64);
+  --faint: rgba(19,33,31,.36);
+  --line: rgba(19,33,31,.12);
+  --maroon: #0A786B;
+  --maroon-soft: rgba(10,120,107,.12);
+  --gold: #D0B26C;
+  --gold-ink: #8a6d2c;
+  --olive: #187373;
+  --night: #0c1f1d;
+  --night-2: #13302c;
+  --on-night: #EEF1F0;
+  --on-night-muted: rgba(238,241,240,.64);
+  --bezel: #141c1b;
+  --wall: #dfe7e4;
+  --door: #c3d3ce;
+  --s-free: #0A786B; --s-soon: #D0B26C; --s-checkin: #187373; --s-busy: #560F12; --s-prep: #0F5656; --s-closed: #8b9694;
 
   --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", sans-serif;
   --display: "Satoshi", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
@@ -32,16 +32,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #120a0a; --card: #231212; --sunk: #2e1d1d; --ink: #f4f4f4; --muted: rgba(244,244,244,.62); --faint: rgba(244,244,244,.34);
-    --line: rgba(244,244,244,.14); --maroon: #e3e2f7; --maroon-soft: rgba(227,226,247,.14); --gold: #e3e2f7; --gold-ink: rgba(244,244,244,.62); --olive: #9aa57c;
-    --night: #0f0e0c; --night-2: #1a1815; --wall: #2a2621; --door: #4a4134; --bezel: #0b0b0a;
+    --paper: #0b1716; --card: #13221f; --sunk: #1b2d2a; --ink: #EEF1F0; --muted: rgba(238,241,240,.64); --faint: rgba(238,241,240,.36);
+    --line: rgba(238,241,240,.14); --maroon: #3fb3a4; --maroon-soft: rgba(63,179,164,.16); --gold: #D0B26C; --gold-ink: #D0B26C; --olive: #5fb0a8;
+    --night: #08130f; --night-2: #102521; --wall: #1d2f2c; --door: #2f4a45; --bezel: #070c0b;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #120a0a; --card: #231212; --sunk: #2e1d1d; --ink: #f4f4f4; --muted: rgba(244,244,244,.62); --faint: rgba(244,244,244,.34);
-  --line: rgba(244,244,244,.14); --maroon: #e3e2f7; --maroon-soft: rgba(227,226,247,.14); --gold: #e3e2f7; --gold-ink: rgba(244,244,244,.62); --olive: #9aa57c;
-  --night: #0f0e0c; --night-2: #1a1815; --wall: #2a2621; --door: #4a4134; --bezel: #0b0b0a;
+  --paper: #0b1716; --card: #13221f; --sunk: #1b2d2a; --ink: #EEF1F0; --muted: rgba(238,241,240,.64); --faint: rgba(238,241,240,.36);
+    --line: rgba(238,241,240,.14); --maroon: #3fb3a4; --maroon-soft: rgba(63,179,164,.16); --gold: #D0B26C; --gold-ink: #D0B26C; --olive: #5fb0a8;
+    --night: #08130f; --night-2: #102521; --wall: #1d2f2c; --door: #2f4a45; --bezel: #070c0b;
   color-scheme: dark;
 }
 
@@ -125,7 +125,7 @@ code { font: .88em var(--mono); background: var(--sunk); padding: .1em .4em; bor
 .laptop { position: relative; }
 .laptop .lid { background: var(--bezel); border-radius: 2.2% / 3.6%; padding: 2.4% 2.4% 3.2%; box-shadow: 0 0 0 1.5px #3a3833 inset; }
 .laptop .screen { aspect-ratio: 1440 / 900; border-radius: 4px; }
-.laptop .base { height: 0; padding-bottom: 3.2%; background: linear-gradient(#cfc9bd, #a9a297); margin: 0 -6%; border-radius: 0 0 18px 18px / 0 0 100% 100%; position: relative; }
+.laptop .base { height: 0; padding-bottom: 3.2%; background: linear-gradient(#d6dcda, #aab3b1); margin: 0 -6%; border-radius: 0 0 18px 18px / 0 0 100% 100%; position: relative; }
 .laptop .base::before { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 30%; background: rgba(0,0,0,.12); border-radius: 0 0 8px 8px; }
 .browser { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -34px rgba(40,30,15,.4); }
 .browser .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--sunk); border-bottom: 1px solid var(--line); }
@@ -135,10 +135,10 @@ code { font: .88em var(--mono); background: var(--sunk); padding: .1em .4em; bor
 
 /* wall-mounted door panel scene */
 .scene { position: relative; background: var(--wall); border-radius: 22px; aspect-ratio: 16 / 9; overflow: hidden; }
-.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: color-mix(in srgb, var(--wall) 70%, #6b5f4c); }
-.door { position: absolute; left: 9%; bottom: 9%; width: 27%; height: 80%; background: var(--door); border-radius: 4px 4px 0 0; box-shadow: 0 0 0 10px color-mix(in srgb, var(--door) 70%, #3d3427); }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: color-mix(in srgb, var(--wall) 70%, #4a5f5a); }
+.door { position: absolute; left: 9%; bottom: 9%; width: 27%; height: 80%; background: var(--door); border-radius: 4px 4px 0 0; box-shadow: 0 0 0 10px color-mix(in srgb, var(--door) 70%, #2b3d39); }
 .door::before { content: ""; position: absolute; inset: 7% 12% 54%; border: 1px solid rgba(0,0,0,.12); border-radius: 3px; }
-.door::after { content: ""; position: absolute; right: 9%; top: 52%; width: 5%; height: 1.6%; min-height: 4px; background: #d9cdb4; border-radius: 3px; }
+.door::after { content: ""; position: absolute; right: 9%; top: 52%; width: 5%; height: 1.6%; min-height: 4px; background: #D0B26C; border-radius: 3px; }
 .plaque { position: absolute; left: 41%; top: 18%; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 55%, var(--wall)); }
 .wallpanel { position: absolute; left: 41%; top: 25%; width: 48%; aspect-ratio: 1280 / 800; padding: 1.6%; background: var(--bezel); border-radius: 3.2% / 5%; box-shadow: 0 0 0 1.5px #3a3833 inset, 0 26px 40px -28px rgba(30,20,10,.55); }
 .wallpanel .screen { width: 100%; height: 100%; border-radius: 1.4% / 2.2%; }
@@ -182,18 +182,6 @@ figcaption strong { display: block; color: var(--ink); font-weight: 600; }
 .trio { display: grid; gap: 22px; grid-template-columns: 1fr; margin-top: 30px; }
 @media (min-width: 820px) { .trio { grid-template-columns: repeat(3, 1fr); } }
 .trio figure { margin: 0; }
-
-/* ---------- Beacon */
-.dark { background: var(--night); color: var(--on-night); --muted: var(--on-night-muted); --line: rgba(201,171,112,.18); --ink: var(--on-night); }
-.dark .eyebrow { color: #c8b48c; }
-.units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 40px); align-items: end; margin-top: 48px; max-width: 620px; margin-inline: auto; }
-.units figure { margin: 0; text-align: center; }
-.units img { margin: 0 auto; width: 100%; max-width: 150px; height: auto; }
-.units figcaption { color: var(--on-night-muted); }
-.beacon-grid { display: grid; gap: 40px; grid-template-columns: 1fr; margin-top: 64px; align-items: center; }
-@media (min-width: 900px) { .beacon-grid { grid-template-columns: 1fr 1.2fr; } }
-.dark .browser { background: var(--night-2); box-shadow: 0 0 0 1px var(--line); }
-.dark .browser .bar { background: #24211d; border-color: var(--line); }
 
 /* ---------- demos */
 .demos { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 44px; }
@@ -248,19 +236,27 @@ footer .wrap span:first-child { flex: 1; min-width: 220px; }
 [dir="rtl"] .eyebrow { letter-spacing: 0; }
 [dir="rtl"] .run { direction: ltr; }
 
-/* ---------- experiment: ink, lavender, grey, white + Satoshi */
+/* ---------- Diwan brand: green, sage, teal, gold, maroon + Satoshi */
 .h-xl { font-weight: 900; letter-spacing: -.045em; text-transform: uppercase; }
 .h-l { font-weight: 900; letter-spacing: -.035em; }
 [dir="rtl"] .h-xl, [dir="rtl"] .h-l { letter-spacing: 0; text-transform: none; font-weight: 700; }
-.band { background: #e3e2f7; }
-.btn-pri { background: #231212; color: #fff; }
-.btn-sec { background: transparent; color: #231212; box-shadow: inset 0 0 0 1.5px #231212; }
-.facts li::before, .list li::before { background: #231212; }
-.weeks li { border-top-color: #231212; }
-.mark { background: #231212; }
-.tag { background: #fff; color: #231212; box-shadow: inset 0 0 0 1px #231212; }
-.chooser { background: #fff; box-shadow: inset 0 0 0 1px rgba(35,18,18,.12); }
-.chooser button[aria-selected="true"] { background: #231212; color: #fff; box-shadow: none; }
-.lang-btn { background: transparent; box-shadow: inset 0 0 0 1.5px #231212; }
-.dark .eyebrow, .run span { color: #e3e2f7; }
-.dark .browser .bar { background: #2e1d1d; }
+.h-xl, .h-l { color: #187373; }
+.band { background: #e1eae7; }
+.btn-pri { background: #0A786B; color: #fff; }
+.btn-sec { background: transparent; color: #0A786B; box-shadow: inset 0 0 0 1.5px #0A786B; }
+.facts li::before, .list li::before { background: #D0B26C; }
+.weeks li { border-top-color: #D0B26C; }
+.mark { background: #0A786B; color: #D0B26C; }
+.tag { background: #fff; color: #0A786B; box-shadow: inset 0 0 0 1px rgba(10,120,107,.4); }
+.chooser { background: #fff; box-shadow: inset 0 0 0 1px rgba(19,33,31,.12); }
+.chooser button[aria-selected="true"] { background: #0A786B; color: #fff; box-shadow: none; }
+.lang-btn { background: transparent; box-shadow: inset 0 0 0 1.5px #0A786B; color: #0A786B; }
+.eyebrow { color: #8a6d2c; }
+.dark .eyebrow, .run span { color: #D0B26C; }
+.dark .h-xl, .dark .h-l { color: var(--on-night); }
+.dark .browser .bar { background: #13302c; }
+:root[data-theme="dark"] .h-xl, :root[data-theme="dark"] .h-l, :root[data-theme="dark"] .band { color: inherit; }
+:root[data-theme="dark"] .band { background: #13302c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-xl, :root:not([data-theme="light"]) .h-l { color: inherit; } :root:not([data-theme="light"]) .band { background: #13302c; } }
+/* the door panel sits in a walnut frame, like the hardware photo */
+.wallpanel { background: #5a3b22; box-shadow: 0 0 0 1.5px #3e2715 inset, 0 0 0 3px #7a5434 inset, 0 26px 40px -28px rgba(10,30,25,.5); }

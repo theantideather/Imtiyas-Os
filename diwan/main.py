@@ -1,4 +1,4 @@
-"""Diwan: rooms, desks, door panels, Beacon units and an admin console, in one FastAPI app."""
+"""Diwan: rooms, desks, door panels and an admin console, in one FastAPI app."""
 from __future__ import annotations
 
 import asyncio
@@ -207,7 +207,6 @@ PAGES = {
     "/app": "staff.html",
     "/panel": "panel_pick.html",
     "/console": "console.html",
-    "/beacon": "beacon_pick.html",
     "/guide": "guide.html",
 }
 
@@ -253,11 +252,6 @@ async def showcase_js():
 @app.get("/panel/{room_id}", response_class=HTMLResponse, include_in_schema=False)
 async def panel_page(request: Request, room_id: int):
     return templates.TemplateResponse(request, "panel.html", {"room_id": room_id})
-
-
-@app.get("/beacon/{room_id}", response_class=HTMLResponse, include_in_schema=False)
-async def beacon_page(request: Request, room_id: int):
-    return templates.TemplateResponse(request, "beacon.html", {"room_id": room_id})
 
 
 @app.get("/c/{kind}/{rid}", response_class=HTMLResponse, include_in_schema=False)
@@ -626,143 +620,6 @@ def panel_action(room_id: int, action: str, minutes: int = 30):
             raise HTTPException(400, "Nothing to do")
         db.audit(c, actor, f"panel_{action}", f"room:{room_id}", {"minutes": minutes})
         return panel_payload(c, room_id)
-
-
-# --------------------------------------------------------------------------- Beacon (holographic door unit, concept)
-
-class Presence(BaseModel):
-    count: int = Field(ge=0, le=200)
-
-
-@app.post("/api/beacon/{room_id}/presence")
-def beacon_presence(room_id: int, p: Presence):
-    """On-device sensing reports only a head count. No image ever leaves the unit.
-    Someone present during check-in time checks the booking in; an empty room for 10
-    minutes into a checked-in meeting ends it and frees the room."""
-    now = int(time.time())
-    with db.tx() as c:
-        st = panel_payload(c, room_id)
-        cur = st["current"]
-        did = None
-        if cur and cur["status"] == "confirmed" and p.count > 0:
-            c.execute("UPDATE bookings SET status='checked_in', checked_in_at=? WHERE id=?", (now, cur["id"]))
-            did = "auto_checkin"
-        elif cur and cur["status"] == "checked_in" and p.count == 0 and now - (cur["checked_in_at"] or now) > 600:
-            c.execute('UPDATE bookings SET status=\'ended\', "end"=? WHERE id=?', (now, cur["id"]))
-            did = "auto_end_empty"
-        if did:
-            db.audit(c, f"beacon:{room_id}", did, f"booking:{cur['id']}", {"count": p.count})
-        out = panel_payload(c, room_id)
-        out["did"] = did
-        out["count"] = p.count
-        return out
-
-
-class Voice(BaseModel):
-    text: str = Field(max_length=200)
-    lang: str = Field(default="en", pattern="^(en|ar)$")
-
-
-NUM_WORDS = {"fifteen": 15, "thirty": 30, "forty five": 45, "sixty": 60, "an hour": 60, "one hour": 60,
-             "half an hour": 30, "two hours": 120, "ninety": 90,
-             "ربع ساعة": 15, "نصف ساعة": 30, "ساعتين": 120, "ساعة": 60}
-AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-
-SAY = {
-    "en": {
-        "booked": "Done. The room is yours until {t}.", "booked_plain": "Booked.",
-        "extended": "Extended by {m} minutes. You now have until {t}.",
-        "ended": "Meeting ended. I have freed the room for others.",
-        "checked": "You are checked in. Have a good meeting.",
-        "free_until": "Free now, until {t}.", "free_day": "Free for the rest of the day.",
-        "busy_next": "Busy. Next booking at {t}.", "busy_until": "In use until {t}, then free.", "closed": "Closed for today.",
-        "issue": "Thanks. Facilities has the report.",
-        "help": "Try: book for 30 minutes, extend by 15, we're done, when is it free, or the screen is not working.",
-    },
-    "ar": {
-        "booked": "تم. القاعة لكم حتى {t}.", "booked_plain": "تم الحجز.",
-        "extended": "تم التمديد {m} دقيقة. القاعة لكم حتى {t}.",
-        "ended": "انتهى الاجتماع، وأصبحت القاعة متاحة للآخرين.",
-        "checked": "تم تسجيل حضوركم. اجتماعًا موفقًا.",
-        "free_until": "متاحة الآن حتى {t}.", "free_day": "متاحة لبقية اليوم.",
-        "busy_next": "مشغولة. الحجز التالي الساعة {t}.", "busy_until": "مشغولة حتى {t}، ثم تصبح متاحة.", "closed": "مغلقة لبقية اليوم.",
-        "issue": "شكرًا. وصل البلاغ إلى فريق المرافق.",
-        "help": "جرّب: احجز ٣٠ دقيقة، مدّد ١٥ دقيقة، انتهينا، متى تصبح متاحة، أو الشاشة لا تعمل.",
-    },
-}
-
-
-def parse_minutes(t: str, default: int = 30) -> int:
-    t = t.translate(AR_DIGITS)
-    m = re.search(r"(\d+)\s*(min|minute|minutes|h|hour|hours|دقيقة|دقائق|ساعة|ساعات)?", t)
-    if m:
-        n = int(m.group(1))
-        unit = m.group(2) or ""
-        return n * 60 if unit.startswith("h") or unit.startswith("ساع") else n
-    for w, n in NUM_WORDS.items():
-        if w in t:
-            return n
-    return default
-
-
-def _has(t: str, *words: str) -> bool:
-    return any(w in t for w in words)
-
-
-@app.post("/api/beacon/{room_id}/voice")
-def beacon_voice(room_id: int, v: Voice):
-    """A small, predictable command grammar in English and Arabic. The wake phrase is handled on the unit."""
-    t = v.text.lower().strip()
-    S = SAY[v.lang]
-    with db.ro() as c:
-        st = panel_payload(c, room_id)
-    try:
-        if _has(t, "book", "walk in", "use this room", "احجز", "حجز"):
-            mins = min(parse_minutes(t), 120)
-            st = panel_action(room_id, "walkin", mins)
-            say = S["booked"].format(t=_hhmm(st["current"]["end"], st["tz"])) if st["current"] else S["booked_plain"]
-        elif _has(t, "extend", "more time", "more minutes", "مدد", "مدّد", "تمديد", "وقت إضافي"):
-            mins = parse_minutes(t, 15)
-            st = panel_action(room_id, "extend", mins)
-            say = S["extended"].format(m=mins, t=_hhmm(st["current"]["end"], st["tz"]))
-        elif _has(t, "we're done", "we are done", "finish", "release", "end the", "end meeting", "انتهينا", "أنه", "إنهاء", "انتهى"):
-            st = panel_action(room_id, "end")
-            say = S["ended"]
-        elif _has(t, "check in", "check-in", "we're here", "we are here", "وصلنا", "سجل", "سجّل"):
-            st = panel_action(room_id, "checkin")
-            say = S["checked"]
-        elif _has(t, "next", "free", "available", "متى", "متاحة", "متاح", "التالي"):
-            if st["state"] in ("free", "soon"):
-                say = S["free_until"].format(t=_hhmm(st["free_until"], st["tz"])) if st["free_until"] else S["free_day"]
-            elif st["next"]:
-                say = S["busy_next"].format(t=_hhmm(st["next"]["start"], st["tz"]))
-            elif st["current"]:
-                say = S["busy_until"].format(t=_hhmm(st["current"]["end"], st["tz"]))
-            else:
-                say = S["closed"]
-        elif _has(t, "broken", "not working", "issue", "problem", "dirty", "cold", "hot", "لا تعمل", "معطل", "مشكلة", "متسخ", "بارد", "حار"):
-            kind = ("screen" if _has(t, "screen", "display", "hdmi", "الشاشة", "شاشة") else
-                    "cleaning" if _has(t, "dirty", "متسخ") else
-                    "temperature" if _has(t, "cold", "hot", "بارد", "حار") else "other")
-            with db.tx() as c:
-                c.execute("INSERT INTO issues (room_id, user_id, kind, note, created_at) VALUES (?,?,?,?,?)",
-                          (room_id, None, kind, f"Voice report: {v.text[:160]}", int(time.time())))
-                db.audit(c, f"beacon:{room_id}", "issue_report", f"room:{room_id}", {"kind": kind})
-            say = S["issue"]
-        else:
-            say = S["help"]
-    except HTTPException as e:
-        say = str(e.detail)
-        with db.ro() as c:
-            st = panel_payload(c, room_id)
-    st["say"] = say
-    return st
-
-
-def _hhmm(ts, tz):
-    if not ts:
-        return ""
-    return datetime.fromtimestamp(ts, ZoneInfo(tz)).strftime("%H:%M")
 
 
 # --------------------------------------------------------------------------- admin console API

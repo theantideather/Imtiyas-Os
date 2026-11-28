@@ -232,22 +232,26 @@ def _seed(conn) -> None:
         ("Focus 2", "تركيز ٢", 2, ["phone", "screen"], 165, 460, 120, 130),
         ("Lyra", "القيثارة", 6, ["screen", "whiteboard", "accessible"], 690, 460, 280, 130),
     ]
+    # Rooms are named after places in Oman (same naming as Diwan for iPhone)
+    OMANI_ROOMS = [("Sur", "صور"), ("Sohar", "صحار"), ("Nizwa", "نزوى"), ("Al Jabal Al Akhdar", "الجبل الأخضر"), ("Bahla", "بهلاء"), ("Adam", "أدم"), ("Ibra", "إبراء"),
+                   ("Khasab", "خصب"), ("Ibri", "عبري"), ("Rustaq", "الرستاق"), ("Musandam", "مسندم"), ("Mirbat", "مرباط"), ("Haima", "هيماء"), ("Sumail", "سمائل"),
+                   ("Shinas", "شناص"), ("Barka", "بركاء"), ("Salalah", "صلالة"), ("Duqm", "الدقم"), ("Masirah", "مصيرة")]
     room_id = 0
     for fid in (1, 2, 3):
         for i, (n, na, cap, eq, x, y, w, h) in enumerate(room_defs):
             if fid == 3 and i >= 5:
                 continue
             room_id += 1
-            suffix = "" if fid == 1 else f" {['', 'A', 'B', 'C'][fid]}"
+            n, na = OMANI_ROOMS[room_id - 1]
             needs = 1 if cap >= 16 else 0
             conn.execute(
                 "INSERT INTO rooms (id, floor_id, name, name_ar, capacity, equipment, x, y, w, h, requires_approval, panel_lang)"
                 " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                (room_id, fid, n + suffix, na + suffix, cap, json.dumps(eq), x, y, w, h, needs, "ar" if i % 3 == 2 else "en"),
+                (room_id, fid, n, na, cap, json.dumps(eq), x, y, w, h, needs, "ar" if i % 3 == 2 else "en"),
             )
             conn.execute(
                 "INSERT INTO panels (room_id, name, last_seen, battery) VALUES (?,?,?,?)",
-                (room_id, f"Panel {n}{suffix}", int(time.time()) - rnd.choice([5, 8, 12, 30, 3600 * 5]), rnd.randint(40, 100)),
+                (room_id, f"Panel {n}", int(time.time()) - rnd.choice([5, 8, 12, 30, 3600 * 5]), rnd.randint(40, 100)),
             )
 
     # Desks in three neighbourhoods in the middle of the plan.

@@ -156,8 +156,7 @@
               Object.assign(obj, r); draw(); I.toast(t("saved"));
             } catch (e) { I.toast(e.message, true); }
           }),
-          h("a", { class: "btn btn-gray", href: `/panel/${obj.id}`, target: "_blank" }, t("panel")),
-          h("a", { class: "btn btn-gray", href: `/beacon/${obj.id}`, target: "_blank" }, t("beacon"))),
+          h("a", { class: "btn btn-gray", href: `/panel/${obj.id}`, target: "_blank" }, t("panel"))),
         !isAdmin() ? h("p", { class: "group-foot" }, "Managers can view. Only admins can save changes.") : null);
     }
     async function addRoom() {
@@ -239,11 +238,11 @@
   // ------------------------------------------------------------------ issues
   async function issues() {
     const list = await api("/api/admin/issues");
-    const w = wrap(head(t("issues"), "Reported from the staff app, door panels and Beacon voice."));
+    const w = wrap(head(t("issues"), "Reported from the staff app and door panels."));
     const g = h("div", { class: "group" });
     const col = { screen: "var(--indigo)", video: "var(--indigo)", cleaning: "var(--teal)", temperature: "var(--orange)", furniture: "var(--gray)", other: "var(--gray)" };
     list.forEach((i) => g.append(h("div", { class: "cell has-icon" }, h("span", { class: "icon-tile", style: `background:${col[i.kind]}`, html: icon("wrench") }),
-      h("div", { class: "cell-main" }, h("div", { class: "t-head" }, `${i.room || "-"} · ${i.kind}`), h("div", { class: "cell-sub" }, `${i.note || ""} · ${i.reporter || "Beacon"} · ${I.day(i.created_at)} ${I.time(i.created_at)}`)),
+      h("div", { class: "cell-main" }, h("div", { class: "t-head" }, `${i.room || "-"} · ${i.kind}`), h("div", { class: "cell-sub" }, `${i.note || ""} · ${i.reporter || "Door panel"} · ${I.day(i.created_at)} ${I.time(i.created_at)}`)),
       i.status === "open" ? btn("btn btn-tint btn-xs", t("resolve"), async () => { await api(`/api/admin/issues/${i.id}/resolve`, { method: "POST" }); I.toast(t("resolved")); route(); }) : h("span", { class: "badge green" }, t("resolved")))));
     if (!list.length) g.append(h("div", { class: "empty" }, "No issues."));
     w.append(g);

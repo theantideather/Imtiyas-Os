@@ -2,7 +2,7 @@
 html, body.panel-body { height: 100%; overflow: hidden; background: #000; }
 .pn { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); height: 100dvh; color: #fff; }
 /* High-contrast Apple variants so white text stays legible on every state */
-.pn-status { --st: #3f6b50; position: relative; background: var(--st); padding: 32px 40px; display: flex; flex-direction: column; transition: background .6s var(--ease), filter .4s; }
+.pn-status { --st: #0A786B; position: relative; background: var(--st); padding: 32px 40px; display: flex; flex-direction: column; transition: background .6s var(--ease), filter .4s; }
 .pn-status.st-free { --st: #3f6b50; } .pn-status.st-soon { --st: #c9a85a; color: #211d16; }
 .pn-status.st-checkin { --st: #a0602e; } .pn-status.st-busy { --st: #8c3a44; }
 .pn-status.st-prep { --st: #574a72; } .pn-status.st-closed { --st: #57534b; }
@@ -18,7 +18,7 @@ html, body.panel-body { height: 100%; overflow: hidden; background: #000; }
 .pn-actions button.ghost { background: rgba(0,0,0,.18); color: inherit; }
 .pn-actions button:active { transform: scale(.96); }
 .pn-offline { position: absolute; top: 80px; inset-inline: 40px; background: rgba(0,0,0,.6); color: #fff; padding: 12px 16px; border-radius: 14px; font-size: 17px; }
-.pn-side { background: #231212; border-inline-start: 1px solid rgba(227,226,247,.25); padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+.pn-side { background: #13221f; border-inline-start: 1px solid rgba(227,226,247,.25); padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .pn-side-h { display: flex; justify-content: space-between; font-size: 15px; color: rgba(235,235,245,.6); text-transform: uppercase; font-weight: 600; }
 .pn-list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
 .pn-item { background: #2e1d1d; border-radius: 14px; padding: 12px 14px; border-inline-start: 4px solid var(--st, #8e8e93); }
@@ -31,14 +31,30 @@ html, body.panel-body { height: 100%; overflow: hidden; background: #000; }
 .pn-qr { display: flex; gap: 14px; align-items: center; background: #2e1d1d; border-radius: 14px; padding: 10px; }
 .pn-qr img { background: #fff; border-radius: 8px; padding: 4px; }
 .pn-qr .t-cap { color: rgba(235,235,245,.6); }
-.pn-issue { background: none; border: 0; color: #e3e2f7; font-size: 16px; text-align: start; padding: 4px 0; cursor: pointer; }
+.pn-issue { background: none; border: 0; color: #D0B26C; font-size: 16px; text-align: start; padding: 4px 0; cursor: pointer; }
 .pn-sheet { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
-.pn-sheet > div { background: #231212; color: #fff; border-radius: 22px; padding: 24px; width: min(520px, 92vw); }
+.pn-sheet > div { background: #13221f; color: #fff; border-radius: 22px; padding: 24px; width: min(520px, 92vw); }
 .pn-sheet h2 { margin: 0 0 14px; font-size: 22px; }
 .pn-sheet .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .pn-sheet button { height: 60px; border-radius: 14px; border: 0; background: #2e1d1d; color: #fff; font: 600 18px var(--font); cursor: pointer; }
-.pn-sheet button.pri { background: #e3e2f7; color: #231212; }
+.pn-sheet button.pri { background: #D0B26C; color: #13221f; }
 @media (max-width: 760px) { .pn { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .pn-status { min-height: 62dvh; padding: 24px; } html, body.panel-body { overflow: auto; } }
 
 .pn-room, .pn-state { font-family: var(--font); font-weight: 900; letter-spacing: -.03em; }
 .pn-actions button { border-radius: 999px; }
+
+/* Diwan brand palette (5 colours): Main Green #0A786B, Pale Sage #EEF1F0, Teal #187373, Gold #D0B26C, Maroon #560F12 */
+.pn-status.st-free { --st: #0A786B; color: #fff; } .pn-status.st-soon { --st: #D0B26C; color: #1d1d1f; }
+.pn-status.st-checkin { --st: #187373; color: #fff; } .pn-status.st-busy { --st: #560F12; color: #fff; }
+.pn-status.st-prep { --st: #0F5656; color: #fff; } .pn-status.st-closed { --st: #EEF1F0; color: #1d1d1f; }
+.pn-side { background: #EEF1F0; color: #1d1d1f; border-inline-start: 0; }
+.pn-side-h { color: #5b6664; }
+.pn-item { background: #ffffff; color: #1d1d1f; }
+.pn-item .m { color: #5b6664; }
+.pn-empty { color: #5b6664; }
+.pn-tl .tl { background: #dfe6e4; } .pn-tl .tl-scale { color: #5b6664; }
+.pn-qr { background: #ffffff; } .pn-qr .t-cap { color: #5b6664; }
+.pn-issue { color: #187373; }
+.pn-actions button { border-radius: 14px; } .pn-actions button.ghost { background: rgba(255,255,255,.16); }
+.pn-status.st-soon .pn-actions button.ghost, .pn-status.st-closed .pn-actions button.ghost { background: rgba(0,0,0,.08); }
+.pn-sheet > div { background: #EEF1F0; color: #1d1d1f; } .pn-sheet button { background: #ffffff; color: #1d1d1f; } .pn-sheet button.pri { background: #187373; color: #fff; }

@@ -102,23 +102,6 @@ def test_panel_walkin_extend_end(client):
     assert d["state"] != "busy"
 
 
-def test_beacon_presence_checks_in(client):
-    now = int(time.time())
-    rid = next(r["id"] for f in (1, 2, 3) for r in client.get(f"/api/floors/{f}/live").json()["rooms"] if r["state"] == "free")
-    with db.tx() as c:
-        c.execute('INSERT INTO bookings (kind, resource_id, user_id, start, "end", status, created_at) VALUES (\'room\',?,3,?,?,\'confirmed\',0)', (rid, now - 60, now + 600))
-    assert client.get(f"/api/panel/{rid}").json()["state"] == "checkin"
-    d = client.post(f"/api/beacon/{rid}/presence", json={"count": 3}).json()
-    assert d["did"] == "auto_checkin" and d["state"] == "busy"
-    v = client.post(f"/api/beacon/{rid}/voice", json={"text": "we're done"}).json()
-    assert "freed" in v["say"]
-
-
-def test_voice_unknown_command_helps(client):
-    v = client.post("/api/beacon/1/voice", json={"text": "sing a song"}).json()
-    assert v["say"].startswith("Try:")
-
-
 def test_quickbook_and_qr_checkin(client):
     as_user(client, 7)
     r = client.post("/api/quickbook?minutes=30")

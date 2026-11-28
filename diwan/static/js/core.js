@@ -4,7 +4,7 @@
 
   const STR = {
     en: {
-      app: "Diwan", staff: "Staff app", panel: "Door panel", console: "Admin console", beacon: "Beacon",
+      app: "Diwan", staff: "Staff app", panel: "Door panel", console: "Admin console",
       home: "Home", rooms: "Rooms", desks: "Desks", people: "People", bookings: "Bookings", visitors: "Visitors",
       good_morning: "Good morning", good_afternoon: "Good afternoon", good_evening: "Good evening",
       book: "Book", book_room: "Book room", book_desk: "Book desk", cancel: "Cancel", done: "Done", close: "Close",
@@ -39,7 +39,7 @@
       wo_hint: "Booked rooms are released if nobody checks in within", no_show: "no-shows", list: "List", plan: "Plan",
     },
     ar: {
-      app: "ديوان", staff: "تطبيق الموظفين", panel: "شاشة الباب", console: "لوحة الإدارة", beacon: "بيكون",
+      app: "ديوان", staff: "تطبيق الموظفين", panel: "شاشة الباب", console: "لوحة الإدارة",
       home: "الرئيسية", rooms: "القاعات", desks: "المكاتب", people: "الزملاء", bookings: "الحجوزات", visitors: "الزوار",
       good_morning: "صباح الخير", good_afternoon: "مساء الخير", good_evening: "مساء الخير",
       book: "احجز", book_room: "احجز القاعة", book_desk: "احجز المكتب", cancel: "إلغاء", done: "تم", close: "إغلاق",

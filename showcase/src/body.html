@@ -2,7 +2,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#eadcc0" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v15"/><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0"/></svg></span>Diwan</a>
     <nav aria-label="Sections">
-      <a href="#devices" class="keep">Devices</a><a href="#panels">Door panels</a><a href="#beacon">Beacon</a><a href="#console">Console</a><a href="#demos" class="keep">Demos</a><a href="#security">Security</a><a href="#start">Rollout</a><a href="#faq">FAQ</a>
+      <a href="#devices" class="keep">Devices</a><a href="#panels">Door panels</a><a href="#console">Console</a><a href="#demos" class="keep">Demos</a><a href="#security">Security</a><a href="#start">Rollout</a><a href="#faq">FAQ</a>
     </nav>
     <button class="lang-btn" type="button" data-lang="ar" lang="ar">العربية</button>
   </div>
@@ -11,7 +11,7 @@
 <main id="top">
   <section class="hero center">
     <div class="wrap">
-      <p class="eyebrow">Rooms · Desks · Door panels · Beacon</p>
+      <p class="eyebrow">Rooms · Desks · Door panels · Kiosks</p>
       <h1 class="h-xl">Every room accounted for.<br>Every desk spoken for.</h1>
       <p class="lede">One live floor plan behind every screen in the building. Staff book from their phones, doors show what is really happening inside, and facilities finally see which rooms earn their space. It runs on your own server, in English and Arabic.</p>
       <div class="btns">
@@ -20,7 +20,7 @@
         <a class="btn btn-sec live-only" href="/app" hidden>Open the live app</a>
       </div>
       <ul class="facts">
-        <li>Your data stays on your server</li><li>Your existing company sign-in</li><li>Live in five weeks</li><li>Double bookings impossible by design</li>
+        <li>Your data never leaves Oman</li><li>National sign-in with Theqa</li><li>Live in five weeks</li><li>Double bookings impossible by design</li>
       </ul>
       <div class="family" aria-label="Diwan on a laptop, a tablet and a phone">
         <div class="laptop"><div class="lid"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/console-poster.jpg" src="media/console.mp4" aria-label="Admin console on a laptop"></video></div></div><div class="base"></div></div>
@@ -41,7 +41,6 @@
         <button role="tab" aria-selected="false" aria-controls="p-tablet" id="t-tablet">Tablet</button>
         <button role="tab" aria-selected="false" aria-controls="p-panel" id="t-panel">Door panel</button>
         <button role="tab" aria-selected="false" aria-controls="p-desktop" id="t-desktop">Desktop</button>
-        <button role="tab" aria-selected="false" aria-controls="p-beacon" id="t-beacon">Beacon</button>
       </div>
 
       <div class="pane" role="tabpanel" id="p-phone" aria-labelledby="t-phone">
@@ -93,17 +92,6 @@
           <ul class="spec"><li>Any desktop browser</li><li>Staff, manager, admin roles</li></ul>
         </div>
       </div>
-
-      <div class="pane" role="tabpanel" id="p-beacon" aria-labelledby="t-beacon" hidden>
-        <div class="stage" style="background:var(--night);border-radius:22px;padding:28px 0"><img src="media/beacon-unit-4.webp" alt="Beacon unit showing a free room with a green base ring" width="240" style="width:min(240px,60%)"></div>
-        <div class="pane-copy">
-          <p class="eyebrow">Beacon · concept hardware</p>
-          <h3 class="h-l" style="font-size:clamp(28px,3.4vw,40px)">Ask the door.</h3>
-          <p>A glass column beside the room with a projected figure that talks back. It counts heads (numbers, never pictures), checks the meeting in when people arrive and hands the room back when they leave.</p>
-          <ul class="list"><li>Checks in by presence, releases empty rooms</li><li>Voice commands: book, extend, end, report</li><li>Room status glows in the base ring</li></ul>
-          <ul class="spec"><li>Same API as the panels</li><li>Simulator included</li></ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -147,27 +135,6 @@
     </div>
   </section>
 
-  <section class="section dark" id="beacon">
-    <div class="wrap center">
-      <p class="eyebrow">Hardware, as a possibility</p>
-      <h2 class="h-l">Beacon. The door panel that listens.</h2>
-      <p class="lede">A transparent column with a projected figure inside, sensors in the cap and a check-in code in the base. Mounted outside a meeting room, it does three things a flat tablet cannot.</p>
-      <div class="units">
-        <figure><img src="media/beacon-unit-4.webp" alt="Beacon showing a free room" loading="lazy" width="480" height="900"><figcaption>Free</figcaption></figure>
-        <figure><img src="media/beacon-unit-1.webp" alt="Beacon waiting for check-in" loading="lazy" width="480" height="900"><figcaption>Waiting for check-in</figcaption></figure>
-        <figure><img src="media/beacon-unit-6.webp" alt="Beacon showing a room in use" loading="lazy" width="480" height="900"><figcaption>In use</figcaption></figure>
-      </div>
-      <div class="beacon-grid" style="text-align:start">
-        <div class="rows" style="margin-top:0">
-          <div><h3>It notices you arrive</h3><p>A sensor on the unit reports a head count and nothing else. Walk in during the check-in window and the meeting checks itself in.</p></div>
-          <div><h3>It lets go of empty rooms</h3><p>Ten minutes into a booking with nobody inside, Beacon ends it and the room goes back on the plan.</p></div>
-          <div><h3>It answers out loud</h3><p>"When is this room free?" "Book it for 30 minutes." "Give us 15 more." "The screen is broken." A small set of commands that always behave the same way, with the wake phrase heard on the unit itself.</p></div>
-        </div>
-        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>diwan / beacon simulator</span></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="media/beacon-poster.jpg" src="media/beacon.mp4" aria-label="Beacon simulator: presence check-in and voice commands"></video></div></div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="console">
     <div class="wrap">
       <p class="eyebrow">Admin console</p>
@@ -184,13 +151,12 @@
   <section class="section band" id="demos">
     <div class="wrap">
       <p class="eyebrow">See it working</p>
-      <h2 class="h-l">Five devices, five recordings.</h2>
+      <h2 class="h-l">Four screens, four recordings.</h2>
       <p class="lede">Unedited captures of this build running on demo data. What you see is what ships.</p>
       <div class="demos">
         <figure class="d-third"><div class="vid tall"><video controls muted playsinline preload="none" poster="media/phone-poster.jpg" src="media/phone.mp4"></video></div><figcaption><strong>Phone <span class="len">0:24</span></strong>Quick book, a named meeting, a desk, then a colleague.</figcaption></figure>
         <figure class="d-third"><div class="vid"><video controls muted playsinline preload="none" poster="media/tablet-poster.jpg" src="media/tablet.mp4"></video></div><figcaption><strong>Tablet <span class="len">0:20</span></strong>Book from the plan, then flip the whole app to Arabic.</figcaption></figure>
         <figure class="d-third"><div class="vid"><video controls muted playsinline preload="none" poster="media/panel-poster.jpg" src="media/panel.mp4"></video></div><figcaption><strong>Door panel <span class="len">0:25</span></strong>Walk in, extend, finish early, check in, then pull the Wi-Fi.</figcaption></figure>
-        <figure class="d-wide"><div class="vid"><video controls muted playsinline preload="none" poster="media/beacon-poster.jpg" src="media/beacon.mp4"></video></div><figcaption><strong>Beacon <span class="len">0:23</span></strong>People arrive and the meeting checks itself in. Then it takes questions.</figcaption></figure>
         <figure class="d-wide"><div class="vid"><video controls muted playsinline preload="none" poster="media/console-poster.jpg" src="media/console.mp4"></video></div><figcaption><strong>Admin console <span class="len">0:22</span></strong>Overview, reports, a room dragged across the plan, an approval, the audit chain.</figcaption></figure>
       </div>
     </div>
@@ -201,7 +167,7 @@
       <p class="eyebrow">Why Diwan</p>
       <h2 class="h-l">Three office headaches, gone on day one.</h2>
       <div class="rows three">
-        <div><h3>Ghost bookings</h3><p>A booking nobody claims within ten minutes is released. The door, a QR sticker, the app or Beacon all count as turning up.</p></div>
+        <div><h3>Ghost bookings</h3><p>A booking nobody claims within ten minutes is released. The door panel, a QR sticker or the app all count as turning up.</p></div>
         <div><h3>Doors that lie</h3><p>Panels refresh every two seconds and say so plainly when they lose the connection, instead of showing a stale green.</p></div>
         <div><h3>Gut-feel fit-outs</h3><p>Usage, no-shows and room fit come from records, so the next refurbishment is planned on evidence.</p></div>
       </div>
@@ -211,14 +177,14 @@
   <section class="section band" id="security">
     <div class="wrap">
       <p class="eyebrow">Security and sovereignty</p>
-      <h2 class="h-l">Easy for staff. Reassuring for IT.</h2>
-      <p class="lede">Built for organisations whose data cannot leave the building. One server inside your perimeter, your sign-in, your certificates, your backups, and a record of every change.</p>
+      <h2 class="h-l">Your data never leaves Oman.</h2>
+      <p class="lede">Diwan runs entirely on your own servers, inside your own network, built for organisations whose data cannot leave the building. Your sign-in, your certificates, your backups, a record of every change, and security that is reviewed and strengthened continuously.</p>
       <div class="rows two">
-        <div><h3>Nothing leaves the building</h3><p>No vendor cloud, no telemetry, no external scripts or fonts. The only call out is the sign-in handshake with your identity provider.</p></div>
-        <div><h3>Your identity provider <span class="tag">Planned</span></h3><p>Staff sign in with Google Workspace or Microsoft Entra ID accounts they already have, limited to your domain. Three roles, checked on the server. A local admin account for emergencies.</p></div>
+        <div><h3>Nothing leaves the building</h3><p>No vendor cloud, no telemetry, no external scripts or fonts. The only call out is the sign-in handshake with the national identity service.</p></div>
+        <div><h3>National sign-in <span class="tag">Planned</span></h3><p>Staff sign in with Theqa, Oman's national digital identity, with PKI on the civil ID card or SIM as the fallback, or with their service number. Three roles, checked on the server. A local admin account for emergencies.</p></div>
         <div><h3>Every change on the record</h3><p>An append-only audit log the application cannot edit, ready to forward to your SIEM. Double bookings are refused by the database itself, so no bug in the app can create one.</p></div>
         <div><h3>Hardened and independently tested <span class="tag">Planned</span></h3><p>HTTPS on your certificate, a strict Content Security Policy and hashed secrets. An independent penetration test before go-live, with the full report in your hands, and a software bill of materials with every release.</p></div>
-        <div><h3>Beacon sees numbers, not faces</h3><p>Sensing happens on the unit and only a head count leaves it. No images are sent or stored.</p></div>
+        <div><h3>Reviewed and strengthened continuously</h3><p>We audit Diwan's security on a regular schedule and ship hardening updates as the threat picture changes, delivered through your IT team and installed on your servers.</p></div>
         <div><h3>Support without a back door</h3><p>Support works through your IT team, on site or with your administrator at the keyboard. We have no remote access and receive no data.</p></div>
       </div>
     </div>
@@ -249,7 +215,6 @@
         <div><h3>Monitoring</h3><p>One health endpoint for your existing tools covers the app, database, scheduler and any offline panels. Security events go to your SIEM.</p></div>
         <div><h3>Certificates</h3><p>Your own TLS certificate from a public or internal CA. Renewing it is a file copy and a restart.</p></div>
         <div><h3>Panels</h3><p>Any current Android tablet in a kiosk browser. About ten minutes per door, following a checklist.</p></div>
-        <div><h3>Beacon units <span class="tag">Planned</span></h3><p>Concept hardware that speaks the same API as the panels. One pilot room once the panels are live.</p></div>
         <div><h3>Support</h3><p>In-country, through your IT team: a named contact, response times by severity, and no remote access.</p></div>
       </div>
     </div>
@@ -274,7 +239,6 @@
         <li>An admin manual, operations runbooks, a one-page staff guide in English and Arabic, and recorded training</li>
         <li>An independent penetration test report and a software bill of materials</li>
         <li>Twelve months of warranty and in-country support with response times by severity</li>
-        <li>Optional: a Beacon pilot for one meeting room</li>
       </ul>
     </div>
   </section>
@@ -287,15 +251,14 @@
       <div class="faq">
         <details><summary>Does it run without internet?</summary><p>Yes. It installs from an offline bundle and the server never needs the internet. The only call out is the sign-in handshake, and sites that allow none can use local accounts instead.</p></details>
         <details><summary>Where exactly is our data?</summary><p>In one database on a virtual machine in your data centre, backed up nightly to your storage. Nothing is stored or processed anywhere else.</p></details>
-        <details><summary>Can staff sign in with the accounts they already have?</summary><p>Yes. Google Workspace or Microsoft Entra ID, limited to your domain. Sites without either get local accounts.</p></details>
+        <details><summary>Can staff sign in with the accounts they already have?</summary><p>Planned: Theqa, Oman's national digital identity, with PKI on the civil ID card or SIM as the fallback, and service numbers for everyone else. The demo build switches between personas.</p></details>
         <details><summary>What happens when a door tablet loses Wi-Fi?</summary><p>It dims, keeps showing the last known state, and says when that was. It never guesses, and it reconnects by itself.</p></details>
-        <details><summary>What hardware do we need?</summary><p>A current 10-inch Android tablet in a wall mount for each door, and one Linux virtual machine (4 vCPU, 8 GB, 100 GB). No special devices and no app store. Beacon is optional.</p></details>
+        <details><summary>What hardware do we need?</summary><p>A current 10-inch Android tablet in a wall mount for each door, and one Linux virtual machine (4 vCPU, 8 GB, 100 GB). No special devices and no app store.</p></details>
         <details><summary>Is Arabic complete?</summary><p>Yes. Every screen has a real right-to-left layout, with Arabic or Western numerals, and each door panel can run in its own language.</p></details>
         <details><summary>How long until it is live?</summary><p>About five weeks from signing, with a working demo at the end of each week and a sixth week in reserve.</p></details>
         <details><summary>Who supports it, and do they access our data?</summary><p>In-country support through your IT team, with response times by severity. We have no remote access and never receive your data.</p></details>
-        <details><summary>Which devices does it run on?</summary><p>iPhone, iPad and Android through the browser, any desktop browser for the console, 10-inch Android tablets on the doors, and Beacon where you want it.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>iPhone, iPad and Android through the browser, any desktop browser for the console, 10-inch Android tablets on the doors, and a lobby kiosk running the same app in its browser.</p></details>
         <details><summary>Can two people book the same room at once?</summary><p>No. The database rejects any overlap, so two taps in the same second cannot both win.</p></details>
-        <details><summary>Does Beacon record video?</summary><p>No. Only a head count leaves the unit. In this build a simulator stands in for the sensor.</p></details>
       </div>
     </div>
   </section>
@@ -303,10 +266,10 @@
   <section class="section center" id="try">
     <div class="wrap">
       <h2 class="h-l">Run it yourself in two commands.</h2>
-      <p class="lede">Any machine with Python runs the full app with demo data: staff app, door panels, Beacon simulator and console, side by side.</p>
+      <p class="lede">Any machine with Python runs the full app with demo data: staff app, door panels and console, side by side.</p>
       <div class="run"><span>$</span> pip install -r requirements.txt<br><span>$</span> ./run.sh<br><span>→</span> http://localhost:8000</div>
       <div class="btns live-only" hidden>
-        <a class="btn btn-pri" href="/app">Staff app</a><a class="btn btn-sec" href="/panel">Door panel</a><a class="btn btn-sec" href="/beacon">Beacon</a><a class="btn btn-sec" href="/console">Admin console</a>
+        <a class="btn btn-pri" href="/app">Staff app</a><a class="btn btn-sec" href="/panel">Door panel</a><a class="btn btn-sec" href="/console">Admin console</a>
       </div>
     </div>
   </section>

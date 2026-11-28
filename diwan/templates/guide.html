@@ -9,7 +9,7 @@
     <div class="cell"><i class="dot st-free"></i><div class="cell-main"><div class="t-head">Free</div><div class="cell-sub">Nothing booked for at least the "soon" threshold.</div></div></div>
     <div class="cell"><i class="dot st-soon"></i><div class="cell-main"><div class="t-head">Next meeting soon</div><div class="cell-sub">A booking starts within 15 minutes (configurable).</div></div></div>
     <div class="cell"><i class="dot st-checkin"></i><div class="cell-main"><div class="t-head">Waiting for check-in</div><div class="cell-sub">The meeting has started and nobody has checked in yet.</div></div></div>
-    <div class="cell"><i class="dot st-busy"></i><div class="cell-main"><div class="t-head">In use</div><div class="cell-sub">Checked in, by the panel, QR, app or Beacon.</div></div></div>
+    <div class="cell"><i class="dot st-busy"></i><div class="cell-main"><div class="t-head">In use</div><div class="cell-sub">Checked in, by the panel, QR or app.</div></div></div>
     <div class="cell"><i class="dot st-prep"></i><div class="cell-main"><div class="t-head">Preparation</div><div class="cell-sub">Set-up time before a booking with catering or AV.</div></div></div>
     <div class="cell"><i class="dot st-closed"></i><div class="cell-main"><div class="t-head">Closed</div><div class="cell-sub">Outside building hours, or the room is switched off.</div></div></div>
   </div>
@@ -18,7 +18,6 @@
     <div class="cell"><div class="cell-main"><div class="t-head">Auto-release</div><div class="cell-sub">Every 30 seconds the scheduler releases bookings not checked in within the window and writes it to the audit log.</div></div></div>
     <div class="cell"><div class="cell-main"><div class="t-head">No double booking</div><div class="cell-sub">SQLite triggers reject overlapping bookings on a room or desk, and a second desk for the same person.</div></div></div>
     <div class="cell"><div class="cell-main"><div class="t-head">Approvals</div><div class="cell-sub">Rooms marked "needs approval" hold the slot as pending until a manager decides.</div></div></div>
-    <div class="cell"><div class="cell-main"><div class="t-head">Beacon presence</div><div class="cell-sub">People present during check-in time check the meeting in. An empty room ten minutes in ends it.</div></div></div>
   </div>
   <div class="group-title">Roles</div>
   <div class="group">

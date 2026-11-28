@@ -1,6 +1,6 @@
 # Diwan
 
-Workplace booking for meeting rooms, desks, door panels and Beacon units, on your own server, in English and Arabic. Rebuilt from the Majlis product page, with more features, an Apple-style interface and the Royal Army of Oman palette with royal maroon and gold.
+Workplace booking for meeting rooms, desks and door panels, on your own servers in Oman, in English and Arabic. Rebuilt from the Majlis product page, with more features, an Apple-style interface and the Diwan palette: main green #0A786B, pale sage #EEF1F0, teal #187373, gold #D0B26C and maroon #560F12, the same as Diwan for iPhone.
 
 ## Run it
 
@@ -18,7 +18,6 @@ The demo database seeds itself on first start (3 floors, 19 rooms, 72 desks, 10 
 | `/` | Showcase: every device, panel states, demo videos (built from `showcase/`) |
 | `/app` | Staff app: home, rooms, desks, people, bookings, visitors |
 | `/panel`, `/panel/<room>` | Door panel for a 10-inch landscape tablet |
-| `/beacon`, `/beacon/<room>` | Beacon holographic door unit (concept) simulator |
 | `/console` | Admin console |
 | `/guide` | Product guide |
 | `/api/docs` | API reference |
@@ -33,10 +32,10 @@ Python 3.11+, FastAPI, SQLite (standard library), Jinja templates, plain JavaScr
 
 ```
 diwan/
-  main.py        API, pages, auto-release scheduler, Beacon presence and voice
+  main.py        API, pages, auto-release scheduler
   db.py          schema, triggers, hash-chained audit log, demo seed
   templates/     one template per screen
-  static/css     ios.css (design system), panel.css, beacon.css, home.css
+  static/css     ios.css (design system), panel.css, home.css
   static/js      core.js (i18n, API, sheets), plan.js (floor plan), one file per app
   static/video   demo recordings (MP4)
 tests/           API and rule tests
@@ -49,7 +48,6 @@ tests/           API and rule tests
 - Find a colleague: who is at which desk, who is in a meeting
 - Visitor invites with a reception code
 - Report a problem from the app, the door panel or by voice
-- Beacon: presence check-in, auto-end of empty meetings, voice commands, status light ring
 - Reports: utilisation, no-shows, room fit, weekday by hour heatmap, a right-sizing suggestion, CSV export
 - Printable QR stickers for every room and desk
 - Audit log verified as a hash chain in the console
@@ -57,4 +55,4 @@ tests/           API and rule tests
 
 ## Not built yet
 
-OpenID Connect sign-in (the demo uses persona switching), PostgreSQL, offline installer bundle, SIEM forwarding, Beacon hardware. These are marked "Planned" on the product page.
+OpenID Connect sign-in (the demo uses persona switching), PostgreSQL, offline installer bundle, SIEM forwarding. These are marked "Planned" on the product page.

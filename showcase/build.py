@@ -14,7 +14,7 @@ DIST = ROOT / "dist"
 ART = HERE / "artifact"
 
 TITLE = "Diwan"
-DESC = "Diwan (ديوان): meeting rooms, desks, door panels and Beacon units on phone, tablet, wall panel and desktop. On your own servers, in English and Arabic."
+DESC = "Diwan (ديوان): meeting rooms, desks and door panels on phone, tablet, wall panel, kiosk and desktop. On your own servers, in English and Arabic."
 
 import re
 
