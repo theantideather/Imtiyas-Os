@@ -76,6 +76,34 @@ shutil.copy2(ROOT / "diwan" / "static" / "icon.svg", DIST / "icon.svg")
 </body>
 </html>
 """)
+
+# Hardware page: Diwan Delta door panel
+hw_en = (SRC / "hardware.html").read_text()
+hw_ar = (SRC / "hardware.ar.html").read_text()
+hw_body = (f'<div class="lang-root" id="lang-en" lang="en" dir="ltr">\n{hw_en}\n</div>\n'
+           f'<div class="lang-root" id="lang-ar" lang="ar" dir="rtl" hidden>\n{hw_ar}\n</div>')
+HW_DESC = "Diwan Delta: the 10.1-inch door panel for Diwan. One PoE cable, light bars that show the room state from the corridor, a walnut or sage frame, Arabic first, on your own servers."
+(DIST / "hardware.html").write_text(f"""<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{HW_DESC}">
+<meta property="og:title" content="Diwan Delta">
+<meta property="og:description" content="{HW_DESC}">
+<meta property="og:image" content="media/delta-hero.webp">
+<title>Diwan Delta</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+{hw_body}
+<script src="showcase.js" defer></script>
+</body>
+</html>
+""")
+
 (DIST / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin

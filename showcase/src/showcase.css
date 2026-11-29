@@ -199,3 +199,35 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; font-weight: 70
 .js .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 @media (max-width: 560px) { .card { grid-template-columns: 1fr 110px; padding: 26px 22px; gap: 18px; } .card .ph { margin-bottom: -60px; } }
+
+/* ---------- hardware page: Diwan Delta */
+.hw-head { padding: 30px 0 90px; max-width: 860px; }
+.hw-head h1 { font-size: clamp(56px, 8vw, 112px); }
+.hw-stage { padding: 70px 0 20px; }
+.hw-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; background: #e4ebe9; }
+.hw-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; padding: 0; margin-top: 48px; }
+.hw-facts li { border-top: 2px solid var(--gold); padding-top: 18px; }
+.hw-facts b { display: block; font-weight: 900; font-size: clamp(28px, 3vw, 40px); color: var(--teal); letter-spacing: -.02em; }
+.hw-facts span { font-size: 16px; color: var(--muted); }
+[dir="rtl"] .hw-facts b { letter-spacing: 0; }
+.states-key { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; }
+.states-key li { display: flex; align-items: center; gap: 14px; font-size: 18px; }
+.states-key i { width: 34px; height: 10px; border-radius: 5px; flex: none; }
+.states-key span { color: var(--muted); }
+#light .photo figcaption, #cable .photo figcaption, #light-ar .photo figcaption, #cable-ar .photo figcaption { color: rgba(19,33,31,.5); }
+.finishes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.finishes figure { margin: 0; }
+.finishes img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; }
+.finishes figcaption { margin-top: 16px; }
+.finishes figcaption b { display: block; font-size: 20px; color: var(--teal); }
+.finishes figcaption span { font-size: 16px; color: var(--muted); }
+.spec { margin-top: 44px; }
+.spec table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.spec th, .spec td { text-align: start; padding: 18px 26px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 17px; }
+.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+.spec th { width: 30%; font-weight: 700; color: var(--teal); }
+.spec td { color: var(--ink); }
+.center-ctas { justify-content: center; margin-top: 40px; }
+.btn.outline { color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+.hw-link { display: inline-flex; margin-top: 44px; font-weight: 700; color: var(--green); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
+@media (max-width: 860px) { .hw-facts { grid-template-columns: 1fr 1fr; } .finishes { grid-template-columns: 1fr; } .spec th, .spec td { display: block; width: auto; padding: 12px 20px; } .spec th { padding-bottom: 0; border-bottom: 0; } }
