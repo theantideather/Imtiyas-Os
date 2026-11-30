@@ -91,7 +91,7 @@ HW_DESC = "Diwan Delta: the 10.1-inch door panel for Diwan. One PoE cable, light
 <meta name="description" content="{HW_DESC}">
 <meta property="og:title" content="Diwan Delta">
 <meta property="og:description" content="{HW_DESC}">
-<meta property="og:image" content="media/delta-hero.webp">
+<meta property="og:image" content="media/delta2-hero.webp">
 <title>Diwan Delta</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
