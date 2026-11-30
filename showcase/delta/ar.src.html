@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ديوان دلتا</title>
+<meta name="description" content="ديوان دلتا، شاشة باب قاعة الاجتماعات بقياس ١٠٫١ بوصات. حلقة ضوئية، وقارئا بطاقات NFC وRFID، وطاقة عبر الإيثرنت، والعربية أولًا، على خوادمكم.">
+<meta property="og:title" content="ديوان دلتا">
+<meta property="og:description" content="شاشة الباب لكل قاعة اجتماعات. قلّبها وشاهد كل جوانبها.">
+<meta property="og:image" content="../media/delta2-hero.webp">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="preload" href="../media/v2-panel-free-ar.webp" as="image" crossorigin>
+<link rel="stylesheet" href="delta.css">
+<script src="boot.js"></script>
+<script type="module" src="delta.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><!--MARK-->ديوان دلتا</a>
+    <nav aria-label="الأقسام"><a href="#explore">استكشف</a><a href="#inside">من الداخل</a><a href="#drawing">الرسم الفني</a><a href="#specs">المواصفات</a><a href="../index.html">منصة ديوان</a></nav>
+    <a class="lang" href="index.html" lang="en" hreflang="en">English</a>
+    <a class="btn maroon buy" href="#order">اطلب</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap center">
+    <p class="eyebrow">شاشة باب قاعة الاجتماعات</p>
+    <h1 class="display">ديوان دلتا</h1>
+    <p class="sub">الشاشة بجانب باب كل قاعة اجتماعات. تعرض حال القاعة، وتأخذ الحجز، وتقرأ بطاقة الموظف.</p>
+    <div class="btns"><a class="btn gold" href="#explore">قلّبها</a><a class="btn light" href="../media/diwan-delta-datasheet-ar.pdf" download>ورقة المواصفات، PDF</a></div>
+  </div>
+  <img class="hero-img" src="../media/delta2-hero.webp" alt="ديوان دلتا، شاشة سوداء بقياس ١٠٫١ بوصات بحلقة ضوئية خضراء، تعرض قاعة متاحة" width="2000" height="1131" fetchpriority="high">
+</section>
+
+<ul class="wrap nums">
+  <li><b>١٠٫١<small>بوصة</small></b><span>شاشة لمس IPS بدقة ١٢٨٠ × ٨٠٠</span></li>
+  <li><b>٢٦<small>ملم</small></b><span>عمقًا، وتثبيت VESA 75 في الخلف</span></li>
+  <li><b>٣٠<small>واط</small></b><span>PoE+ عبر كابل شبكة واحد</span></li>
+  <li><b>٢</b><span>قارئا بطاقات، NFC وRFID</span></li>
+</ul>
+
+<div class="wrap d3-intro center">
+  <p class="eyebrow">استكشف</p>
+  <h2 class="title">كل جانب، بين يديك.</h2>
+  <p class="body">مرّر الصفحة، وتدور الشاشة لتعرض كل جزء: الحلقة الضوئية، والمنافذ، والطاقة، وقارئي البطاقات.</p>
+</div>
+
+<section class="d3 d3-track" id="explore" style="--n:9" data-screen="../media/v2-panel-free-ar.webp" data-busy="../media/v2-panel-busy-ar.webp" aria-label="ديوان دلتا من كل جانب">
+  <div class="d3-stick">
+    <canvas aria-hidden="true"></canvas>
+    <img class="d3-fallback" src="../media/delta2-front.webp" alt="" width="1800" height="1018" loading="lazy">
+    <svg class="d3-lines" aria-hidden="true"></svg>
+    <div class="d3-calls" aria-hidden="true"></div>
+    <div class="d3-steps">
+      <article class="d3-step" data-view="front">
+        <span class="d3-n">٠١ / ٠٩ · الواجهة</span>
+        <h3 class="title">عشر بوصات، وقرار واحد.</h3>
+        <p class="body">شاشة لمس IPS بقياس ١٠٫١ بوصات، بدقة ١٢٨٠ × ٨٠٠ وسطوع ٢٨٠ شمعة/م². تعرض قاعة واحدة وما يمكنك فعله بها الآن.</p>
+        <ul><li data-a="screen" data-dx="-150" data-dy="-150">IPS ‏10.1 بوصة<small>1280 × 800 · لمس بعشر نقاط</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="ring">
+        <span class="d3-n">٠٢ / ٠٩ · الحلقة الضوئية</span>
+        <h3 class="title">اقرأ القاعة من الممر.</h3>
+        <p class="body">حلقة ضوء RGB تحيط بالحافة كلها وتأخذ لون حالة القاعة، فيعرف الناس قبل أن يصلوا إلى الباب.</p>
+        <p class="states"><span><i style="background:#0A786B"></i>متاحة</span><span><i style="background:#D0B26C"></i>تبدأ قريبًا</span><span><i style="background:#187373"></i>سجّل الحضور</span><span><i style="background:#7a1a20"></i>مشغولة</span></p>
+        <ul><li data-a="ring" data-dx="-60" data-dy="-200">حلقة ضوء RGB<small>على الحافة كلها، بأي لون</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="profile">
+        <span class="d3-n">٠٣ / ٠٩ · الجانب</span>
+        <h3 class="title">٢٦ ملم على الجدار.</h3>
+        <p class="body">نحيفة من الأعلى، مع حاضنة صغيرة في الأسفل للمنافذ. ومن الجانب تبقى الحلقة الضوئية ظاهرة.</p>
+        <ul><li data-a="depth" data-dx="60" data-dy="60">عمق 26 ملم<small>حاضنة المنافذ 11.5 ملم</small></li><li data-a="ringtop" data-dx="70" data-dy="-40">الحلقة الضوئية<small>ظاهرة من الجانب</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="back">
+        <span class="d3-n">٠٤ / ٠٩ · الخلف</span>
+        <h3 class="title">VESA 75، التثبيت القياسي.</h3>
+        <p class="body">لوح VESA ‏٧٥ × ٧٥ ببراغي M4 يثبّتها على الحجر أو الجبس أو قائم الجدار الزجاجي. وفي الزاويتين العلويتين سماعتان.</p>
+        <ul><li data-a="vesa" data-dx="-110" data-dy="-150">VESA 75 × 75<small>براغي M4</small></li><li data-a="speaker" data-dx="50" data-dy="-110">سماعتان<small>2 × 2 واط، مطفأتان ما لم تُفعّلا</small></li><li data-a="power" data-dx="-70" data-dy="70">زر التشغيل</li></ul>
+      </article>
+      <article class="d3-step" data-view="ports">
+        <span class="d3-n">٠٥ / ٠٩ · المنافذ</span>
+        <h3 class="title">كل المنافذ، في الأسفل.</h3>
+        <p class="body">المنافذ كلها متجهة إلى الأسفل، فتنزل الكابلات مباشرة إلى الجدار ولا يظهر شيء من الممر.</p>
+        <ul><li data-a="dc" data-dx="0" data-dy="110">مدخل الطاقة<small>12 فولت</small></li><li data-a="otg" data-dx="0" data-dy="190">Micro USB<small>OTG</small></li><li data-a="rj45" data-dx="0" data-dy="270">RJ45<small>جيجابت، PoE+</small></li><li data-a="serial" data-dx="0" data-dy="110">USB<small>مع منفذ تسلسلي RS-232</small></li><li data-a="usb3" data-dx="0" data-dy="190">USB 3.0</li><li data-a="audio" data-dx="0" data-dy="270">3.5 ملم<small>صوت وميكروفون</small></li><li data-a="sd" data-dx="0" data-dy="110">بطاقة SD<small>حتى 64 جيجابايت</small></li><li data-a="sim" data-dx="0" data-dy="190">شريحة SIM<small>خيار 4G</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="power">
+        <span class="d3-n">٠٦ / ٠٩ · الطاقة</span>
+        <h3 class="title">كابل واحد للأمرين.</h3>
+        <p class="body">الطاقة عبر الإيثرنت (IEEE 802.3at حتى ٣٠ واط) من منفذ RJ45: نقطة شبكة واحدة لكل باب. وحيث لا يتوفر PoE في الجدار، يوصل محوّل ١٢ فولت بجانبه.</p>
+        <ul><li data-a="rj45" data-dx="70" data-dy="130">RJ45 · PoE+<small>IEEE 802.3at حتى 30 واط</small></li><li data-a="dc" data-dx="-60" data-dy="130">مدخل الطاقة<small>محوّل 12 فولت / 1.5 أمبير</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="nfc">
+        <span class="d3-n">٠٧ / ٠٩ · NFC وRFID</span>
+        <h3 class="title">بطاقة الموظف هي المفتاح.</h3>
+        <p class="body">قارئان خلف الإطار السفلي. ومع تطبيق دلتا، يسجّل الموظفون حضورهم ببطاقة الهوية التي يحملونها أصلًا.</p>
+        <ul><li data-a="nfc" data-dx="-60" data-dy="-150">NFC ‏13.56 ميغاهرتز<small>ISO 14443 A/B · 15693 · MIFARE</small></li><li data-a="rfid" data-dx="60" data-dy="-150">RFID ‏125 كيلوهرتز<small>EM4100</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="camera">
+        <span class="d3-n">٠٨ / ٠٩ · الكاميرا والميكروفون</span>
+        <h3 class="title">مطفأة ما لم تطلبوها.</h3>
+        <p class="body">في الشاشة كاميرا ٥ ميغابكسل وميكروفون. يبقيهما ديوان مطفأين، مع الواي فاي والبلوتوث، ما لم يقرر فريق الأمن لديكم غير ذلك.</p>
+        <ul><li data-a="camera" data-dx="70" data-dy="140">كاميرا 5 ميغابكسل<small>مطفأة افتراضيًا</small></li><li data-a="mic" data-dx="-70" data-dy="-70">الميكروفون<small>مطفأ افتراضيًا</small></li></ul>
+      </article>
+      <article class="d3-step" data-view="final">
+        <span class="d3-n">٠٩ / ٠٩</span>
+        <h3 class="title">ديوان دلتا.</h3>
+        <p class="body">العربية أولًا، والإنجليزية بلمسة واحدة. تشغّل شاشة باب ديوان ولا تتصل إلا بخادم ديوان داخل شبكتكم.</p>
+        <div class="btns"><a class="btn maroon" href="#order">اطلبها لمبناكم</a></div>
+      </article>
+    </div>
+    <div class="d3-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="sec alt" id="inside">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">من الداخل</p><h2 class="title">ست طبقات، شاشة واحدة.</h2><p class="body">من الزجاج في الأمام إلى قاعدة التثبيت في الخلف.</p></div>
+    <img class="media rv" src="../media/delta2-exploded.webp" alt="ديوان دلتا مفككة إلى طبقات: الزجاج الأمامي، والشاشة، والحلقة الضوئية، وهوائيات قارئ البطاقات، واللوحة الرئيسية، والغطاء الخلفي" width="2000" height="1131" loading="lazy">
+    <ol class="layers rv">
+      <li><b>الزجاج الأمامي</b>مع نافذة الكاميرا</li>
+      <li><b>الشاشة</b>IPS ‏١٠٫١ بوصات، ١٢٨٠ × ٨٠٠</li>
+      <li><b>الحلقة الضوئية</b>RGB حول الحافة كلها</li>
+      <li><b>الهوائيات</b>NFC ‏١٣٫٥٦ ميغاهرتز وRFID ‏١٢٥ كيلوهرتز</li>
+      <li><b>اللوحة الرئيسية</b>RK3568، ٢ و٣٢ جيجابايت</li>
+      <li><b>الغطاء الخلفي</b>VESA 75، والسماعات، والمنافذ</li>
+    </ol>
+    <div class="pair rv">
+      <video class="media video" data-auto autoplay muted loop playsinline poster="../media/delta2-explode.jpg" src="../media/delta2-explode.mp4" aria-label="ديوان دلتا تنفصل إلى طبقاتها"></video>
+      <video class="media video" data-auto autoplay muted loop playsinline poster="../media/delta2-orbit.jpg" src="../media/delta2-orbit.mp4" aria-label="ديوان دلتا تدور ببطء"></video>
+    </div>
+    <p class="note">صور توضيحية. والترتيب الداخلي مبسّط.</p>
+  </div>
+</section>
+
+<section class="sec" id="drawing">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">الرسم الفني</p><h2 class="title">بدقة المليمتر.</h2><p class="body">الواجهة والأعلى والجانب والخلف وحافة المنافذ، لفريق التجهيز والمهندسين المعماريين لديكم.</p></div>
+    <figure class="sheet rv"><!--DRAWING--></figure>
+    <p class="sheet-note">أعيد رسمه من رسم الشركة المصنعة. <a href="drawing-ar.svg" download="diwan-delta-drawing-ar.svg">تنزيل الرسم (SVG)</a></p>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">أثناء الاستخدام</p><h2 class="title">تتغير حين تتغير القاعة.</h2><p class="body">حين يبدأ الاجتماع، تتغير الشاشة والحلقة الضوئية معًا. معروضة بالعربية، كما ستعمل أغلب الشاشات.</p></div>
+    <video class="media video rv" data-auto autoplay muted loop playsinline poster="../media/delta2-state.jpg" src="../media/delta2-state.mp4" aria-label="ديوان دلتا تتحول من متاحة بالأخضر إلى مشغولة بالعنابي"></video>
+    <img class="media rv" style="margin-top:20px" src="../media/delta2-installed.webp" alt="ديوان دلتا بجانب باب قاعة اجتماعات، وحلقتها الضوئية عنابية لأن القاعة مشغولة" width="1800" height="1018" loading="lazy">
+  </div>
+</section>
+
+<section class="sec" id="specs">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">ديوان دلتا</p><h2 class="title">المواصفات.</h2></div>
+    <table class="spec rv">
+      <tr><th>الشاشة</th><td>IPS ‏١٠٫١ بوصات، ١٢٨٠ × ٨٠٠ (١٦:١٠)، سطوع ٢٨٠ شمعة/م²، تباين ١٥٠٠:١، زاوية رؤية ٨٥° من كل جانب</td></tr>
+      <tr><th>اللمس</th><td>لمس سعوي بعشر نقاط</td></tr>
+      <tr><th>المعالج</th><td>Rockchip RK3568 رباعي النواة Cortex-A55</td></tr>
+      <tr><th>الذاكرة</th><td>٢ جيجابايت (٤ اختياري)؛ تخزين ٣٢ جيجابايت (٦٤ اختياري)</td></tr>
+      <tr><th>نظام التشغيل</th><td>أندرويد ١١، مقفل على تطبيق شاشة باب ديوان</td></tr>
+      <tr><th>الشبكة</th><td>إيثرنت جيجابت؛ واي فاي ٦ (802.11a/b/g/n/ac/ax)؛ بلوتوث ٥٫٤؛ 4G اختياري</td></tr>
+      <tr><th>الطاقة</th><td>PoE+ ‏(IEEE 802.3at حتى ٣٠ واط) أو محوّل ١٢ فولت / ١٫٥ أمبير</td></tr>
+      <tr><th>الحلقة الضوئية</th><td>حلقة ضوء RGB حول الحافة كلها</td></tr>
+      <tr><th>قارئا البطاقات</th><td>NFC بتردد ١٣٫٥٦ ميغاهرتز (ISO/IEC 14443 A/B و15693 وMIFARE Classic وJIS X 6319-4)؛ RFID بتردد ١٢٥ كيلوهرتز (EM4100)</td></tr>
+      <tr><th>الكاميرا والصوت</th><td>كاميرا ٥ ميغابكسل؛ ميكروفون واحد؛ سماعتان ٢ × ٢ واط (مطفأة ما لم تُفعّل)</td></tr>
+      <tr><th>المنافذ</th><td>RJ45، وUSB 3.0، وUSB مع منفذ تسلسلي RS-232، وmicro USB OTG، وصوت ٣٫٥ ملم مع ميكروفون، وبطاقة SD حتى ٦٤ جيجابايت، وشريحة SIM اختيارية، ومدخل طاقة، وزر استعادة</td></tr>
+      <tr><th>الحساسات</th><td>حساس حركة للوضع الأفقي أو العمودي</td></tr>
+      <tr><th>الأبعاد</th><td>٢٥٩٫٤ × ١٧٨٫٤ × ٢٦ ملم؛ مساحة الشاشة الفعلية ٢١٧٫٤ × ١٣٦٫٤ ملم</td></tr>
+      <tr><th>التثبيت</th><td>VESA ‏٧٥ × ٧٥ ملم، M4</td></tr>
+      <tr><th>اللون</th><td>أسود، والأبيض متوفر</td></tr>
+      <tr><th>بيئة العمل</th><td>التشغيل من ٠ إلى ٤٠ درجة مئوية ورطوبة ٢٠ إلى ٨٠٪؛ التخزين من −٢٠ إلى ٦٠ درجة</td></tr>
+      <tr><th>المطابقة</th><td>CCC وCE وFCC من المصنّع؛ واعتماد هيئة تنظيم الاتصالات في عُمان قبل التركيب</td></tr>
+    </table>
+    <p class="note">القيم من ورقة مواصفات المصنّع. والصور توضيحية للمنتج.</p>
+  </div>
+</section>
+
+<section class="sec royal center" id="order">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">طريقة الطلب</p><h2 class="title">ابدأوا بطابق واحد.</h2><p class="body">نورّد كل شاشة ونركّبها ونجهّزها مع ديوان. تبدأ أغلب الجهات بطابق تجريبي ثم تتوسع منه.</p></div>
+    <div class="plans rv">
+      <div><b>المرحلة التجريبية</b><span>طابق واحد، نحو ٢٠ قاعة، تعمل خلال خمسة أسابيع</span></div>
+      <div><b>التعميم الكامل</b><span>كل قاعات الاجتماعات، على مراحل تختارونها</span></div>
+      <div><b>الدعم</b><span>صيانة وتحديثات أمنية كل ثلاثة أشهر، داخل عُمان</span></div>
+    </div>
+    <div class="btns rv"><a class="btn gold" href="../media/diwan-delta-datasheet-ar.pdf" download>ورقة المواصفات (عربي، PDF)</a><a class="btn light" href="../media/diwan-delta-datasheet-en.pdf" download lang="en">Datasheet (English)</a></div>
+    <p class="note">لطلب عرض سعر، تواصلوا مع مدير حسابكم في ديوان.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="#top"><!--MARK-->ديوان دلتا</a>
+    <span>شاشات الأبواب لديوان، على خوادمكم في عُمان.</span>
+    <nav><a href="../index.html">منصة ديوان</a><a href="index.html" lang="en">English</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -104,6 +104,23 @@ HW_DESC = "Diwan Delta: the 10.1-inch door panel for Diwan. One PoE cable, light
 </html>
 """)
 
+# Diwan Delta product site: dist/delta/ (English index.html, Arabic ar.html)
+import subprocess, sys
+DELTA = HERE / "delta"
+subprocess.run([sys.executable, str(DELTA / "drawing.py")], check=True)
+subprocess.run([sys.executable, str(DELTA / "make_ar.py")], check=True)
+(DIST / "delta" / "vendor").mkdir(parents=True)
+for f in ("delta.css", "delta.js", "boot.js", "drawing-en.svg", "drawing-ar.svg"):
+    shutil.copy2(DELTA / f, DIST / "delta" / f)
+for f in (DELTA / "vendor").iterdir():
+    shutil.copy2(f, DIST / "delta" / "vendor" / f.name)
+MARK = ('<svg viewBox="2 0 52 52" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg>')
+for src, out, lang in (("index.src.html", "index.html", "en"), ("ar.src.html", "ar.html", "ar")):
+    page = (DELTA / src).read_text()
+    drawing = (DELTA / f"drawing-{lang}.svg").read_text()
+    (DIST / "delta" / out).write_text(page.replace("<!--DRAWING-->", drawing).replace("<!--MARK-->", MARK))
+
 (DIST / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin
