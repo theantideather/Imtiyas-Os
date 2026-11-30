@@ -1,36 +1,45 @@
   <header class="hero tex hw" id="top">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="Diwan home"><span class="tile"><svg viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg></span><span class="wm">DIWAN</span><span class="sep"></span><span class="wm-ar" lang="ar">ديوان</span></a>
-      <nav class="links" aria-label="Sections"><a href="index.html">Platform</a><a href="#light">Light</a><a href="#install">Install</a><a href="#software">Software</a><a href="#specs">Specs</a></nav>
+      <nav class="links" aria-label="Sections"><a href="index.html">Platform</a><a href="#overview">Overview</a><a href="#features">Features</a><a href="#software">Software</a><a href="#specs">Specs</a><a href="#buy">Order</a></nav>
       <button class="lang-btn" type="button" data-lang="ar" lang="ar">العربية</button>
     </div>
-    <div class="wrap hw-head rv">
-      <p class="kicker">Door panel hardware</p>
-      <h1>Diwan Delta</h1>
-      <p class="lede">The 10.1-inch panel that sits outside every meeting room. One cable, a halo of light you can read from the end of the corridor, and a body thin enough to float off the wall.</p>
-      <div class="ctas"><a class="btn gold" href="media/diwan-delta-datasheet-en.pdf" download>Download the datasheet</a><a class="btn ghost" href="#specs">See the specifications</a></div>
+    <div class="wrap ap-hero rv">
+      <p class="ap-eyebrow">Meeting room door panel · 2026</p>
+      <h1 class="ap-display">Diwan Delta</h1>
+      <p class="ap-sub">The panel outside every meeting room. Built for Oman, running on your own servers.</p>
+      <div class="ctas"><a class="btn gold" href="#buy">Request a quote</a><a class="btn ghost" href="media/diwan-delta-datasheet-en.pdf" download>Download the datasheet</a></div>
+      <ul class="ap-badges"><li>Wi-Fi 6 and Gigabit Ethernet</li><li>Power over Ethernet</li><li>Arabic first</li></ul>
     </div>
     <div class="border"></div>
   </header>
 
-  <main>
-    <section class="hw-stage">
-      <div class="wrap rv"><video class="hw-video" data-auto autoplay muted loop playsinline poster="media/delta-orbit.jpg" src="media/delta-orbit.mp4" aria-label="Diwan Delta in graphite, turning slowly"></video></div>
-      <ul class="wrap hw-facts rv">
-        <li><b>10.1"</b><span>IPS touch screen</span></li>
-        <li><b>1 cable</b><span>Power and network over PoE+</span></li>
-        <li><b>4 colours</b><span>The halo follows the room</span></li>
-        <li><b>AR / EN</b><span>Language set panel by panel</span></li>
+  <main class="ap">
+    <section class="ap-stage">
+      <div class="wrap rv"><video class="ap-media" data-auto autoplay muted loop playsinline poster="media/delta2-orbit.jpg" src="media/delta2-orbit.mp4" aria-label="Diwan Delta turning slowly, showing a free room"></video></div>
+    </section>
+
+    <section class="ap-sec" id="overview">
+      <div class="wrap ap-narrow center rv">
+        <p class="ap-eyebrow">This is Diwan Delta</p>
+        <h2 class="ap-title">A door that tells you what is inside.</h2>
+        <p class="ap-body">Delta mounts beside each meeting room door and shows, at a glance, whether the room is free, about to start or in use. It runs the Diwan door panel and talks only to your Diwan server, inside your network.</p>
+      </div>
+      <ul class="wrap ap-pills rv">
+        <li><b>Light ring</b><span>The room's state, all the way round the edge</span></li>
+        <li><b>One cable</b><span>Power and network over Ethernet</span></li>
+        <li><b>Tap to check in</b><span>NFC and RFID card readers</span></li>
+        <li><b>Arabic first</b><span>English one tap away, panel by panel</span></li>
       </ul>
     </section>
 
-    <section class="sec alt" id="light">
-      <div class="wrap split">
-        <figure class="photo rv"><img src="media/delta-side.webp" alt="Edge of Diwan Delta floating off the wall with its green halo glowing" loading="lazy" width="1600" height="905"><figcaption>Product rendering</figcaption></figure>
-        <div class="rv">
-          <p class="kicker">Halo light</p>
-          <h2>Read the room from the end of the corridor.</h2>
-          <p class="lede">A thin line of light runs around the whole edge and takes the colour of the room state, so people know before they reach the door.</p>
+    <section class="ap-sec alt" id="features">
+      <div class="wrap ap-row rv">
+        <figure class="ap-fig"><img src="media/delta2-edge.webp" alt="The edge of Diwan Delta with its light ring glowing gold" loading="lazy" width="1600" height="905"></figure>
+        <div>
+          <p class="ap-eyebrow">Light ring</p>
+          <h2 class="ap-title">Read the room from the end of the corridor.</h2>
+          <p class="ap-body">An RGB light ring runs round the whole edge and takes the colour of the room, so people know before they reach the door, from the front or from the side.</p>
           <ul class="states-key">
             <li><i style="background:#0A786B"></i><b>Free</b><span>walk in and book</span></li>
             <li><i style="background:#D0B26C"></i><b>Starting soon</b><span>short stays only</span></li>
@@ -41,78 +50,126 @@
       </div>
     </section>
 
-    <section class="sec" id="install">
-      <div class="wrap center rv">
-        <p class="kicker">Installed</p>
-        <h2>Beside the door, where decisions are made.</h2>
-        <p class="lede">Mounted at eye height next to the meeting room door. Anyone can book the room on the spot, check in, extend or finish early.</p>
+    <section class="ap-sec">
+      <div class="wrap ap-narrow center rv">
+        <p class="ap-eyebrow">In real time</p>
+        <h2 class="ap-title">It changes the moment the room does.</h2>
+        <p class="ap-body">When a meeting starts, the screen and the light ring change together. Shown here in Arabic, as most panels will run.</p>
       </div>
-      <div class="wrap rv" style="margin-top:56px"><video class="hw-video wide" data-auto autoplay muted loop playsinline poster="media/delta-corridor.jpg" src="media/delta-corridor.mp4" aria-label="Diwan Delta mounted beside a meeting room door, showing the room in use"></video><p class="note">Product rendering of the concept device.</p></div>
+      <div class="wrap rv" style="margin-top:56px"><video class="ap-media" data-auto autoplay muted loop playsinline poster="media/delta2-state.jpg" src="media/delta2-state.mp4" aria-label="Diwan Delta changing from free in green to in use in maroon, in Arabic"></video></div>
     </section>
 
-    <section class="sec alt" id="finish">
-      <div class="wrap center rv">
-        <p class="kicker">Two finishes</p>
-        <h2>Graphite for the corridor. Sand for the glass wall.</h2>
+    <section class="ap-sec dark" id="cable">
+      <div class="wrap ap-narrow center rv">
+        <p class="ap-eyebrow">One cable</p>
+        <h2 class="ap-title">Power and network on a single line.</h2>
+        <p class="ap-body">Power over Ethernet (IEEE 802.3at, up to 30 W) means one network point per door. A 12 V adapter is included for walls without it.</p>
       </div>
-      <div class="wrap finishes">
-        <figure class="rv"><img src="media/delta-arabic.webp" alt="Diwan Delta in graphite, front view, interface in Arabic" loading="lazy" width="1600" height="905"><figcaption><b>Graphite</b><span>Dark anodised aluminium that sits quietly on stone and timber. Shown in Arabic.</span></figcaption></figure>
-        <figure class="rv"><img src="media/delta-sage.webp" alt="Diwan Delta in sand on a glass wall mullion" loading="lazy" width="1600" height="905"><figcaption><b>Sand</b><span>Light anodised aluminium with a side bracket for glass-wall mullions.</span></figcaption></figure>
-      </div>
+      <figure class="wrap ap-fig wide rv"><img src="media/delta2-ports.webp" alt="The underside of Diwan Delta: SD card, audio, USB 3.0, USB, network and micro USB ports" loading="lazy" width="1800" height="1018"></figure>
+      <ul class="wrap ap-ports rv"><li>Gigabit Ethernet</li><li>USB 3.0</li><li>USB, RS-232 serial</li><li>Micro USB OTG</li><li>SD card, up to 64 GB</li><li>3.5 mm audio</li><li>12 V DC in</li></ul>
     </section>
 
-    <section class="sec" id="cable">
-      <div class="wrap split rev">
-        <div class="rv">
-          <p class="kicker">One cable</p>
-          <h2>Power and network on one line.</h2>
-          <p class="lede">Delta runs on Power over Ethernet, so each door needs a single network point. No socket, no adapter on the wall.</p>
-          <ul class="ticks"><li>PoE+ powered, or 12 V DC where there is no PoE switch</li><li>Wired network with 802.1X; wireless can be left out at the factory</li><li>Hidden wall plate, mullion bracket and VESA 75</li><li>Recessed reset, no buttons on the front</li></ul>
+    <section class="ap-sec alt">
+      <div class="wrap ap-row rev rv">
+        <div>
+          <p class="ap-eyebrow">Tap to check in</p>
+          <h2 class="ap-title">Your staff card is the key.</h2>
+          <p class="ap-body">Built-in readers take 13.56 MHz NFC and 125 kHz RFID cards. With the Delta app, staff check in with the ID card they already carry. Unclaimed bookings are released after ten minutes.</p>
         </div>
-        <figure class="photo rv"><img src="media/delta-back.webp" alt="Back of Diwan Delta in brushed graphite with the network port, USB-C port and mounting plate" loading="lazy" width="1600" height="905"><figcaption>Product rendering</figcaption></figure>
+        <figure class="ap-fig"><img src="media/delta2-nfc.webp" alt="A hand holds a staff card to the lower bezel of Diwan Delta to check in" loading="lazy" width="1600" height="905"></figure>
+      </div>
+    </section>
+
+    <section class="ap-sec">
+      <div class="wrap ap-row rv">
+        <figure class="ap-fig"><img src="media/delta2-front.webp" alt="Diwan Delta, front view, interface in Arabic" loading="lazy" width="1800" height="1018"></figure>
+        <div>
+          <p class="ap-eyebrow">Arabic first</p>
+          <h2 class="ap-title">Right to left, by design.</h2>
+          <p class="ap-body">Every screen is laid out right to left, with Arabic or Western numerals. Each panel can run in its own language.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-sec alt">
+      <div class="wrap ap-row rev rv">
+        <div>
+          <p class="ap-eyebrow">Installation</p>
+          <h2 class="ap-title">Beside the door, at eye height.</h2>
+          <p class="ap-body">A VESA 75 plate fixes Delta to stone, plasterboard or a glass-wall mullion. Landscape as standard; the built-in G-sensor also supports portrait.</p>
+          <h3 class="ap-h3">In the box</h3>
+          <ul class="ap-box"><li>Diwan Delta panel</li><li>12 V power adapter</li><li>Quick start guide</li><li>Wall plate, fitted by our installers</li></ul>
+        </div>
+        <figure class="ap-fig"><img src="media/delta2-installed.webp" alt="Diwan Delta beside a meeting room door, its light ring maroon because the room is in use" loading="lazy" width="1800" height="1018"></figure>
       </div>
     </section>
 
     <section class="sec tex" id="software">
       <div class="wrap center rv">
         <p class="kicker">Runs Diwan</p>
-        <h2>Everything the panel does today.</h2>
-        <p class="lede">Delta boots straight into the Diwan door panel and talks only to your Diwan server.</p>
+        <h2>Everything the panel does.</h2>
+        <p class="lede">Delta starts straight into the Diwan door panel and talks only to your Diwan server.</p>
       </div>
       <div class="wrap grid6">
-        <div class="rv"><h3>Book at the door</h3><p>Walk in and take a free room for the time that is left before the next meeting.</p></div>
-        <div class="rv"><h3>Check in, or lose it</h3><p>Tap or scan the QR code to check in. Unclaimed bookings are released after ten minutes.</p></div>
-        <div class="rv"><h3>Extend or end early</h3><p>Add time when the room is free after you, or hand it back when you finish.</p></div>
+        <div class="rv"><h3>Book at the door</h3><p>Take a free room for the time left before the next meeting.</p></div>
+        <div class="rv"><h3>Check in, or lose it</h3><p>Tap or scan the QR code; staff cards with the Delta app. Unclaimed bookings are released after ten minutes.</p></div>
+        <div class="rv"><h3>Extend or end early</h3><p>Add time when the room is free after you, or hand it back.</p></div>
         <div class="rv"><h3>Private stays private</h3><p>A private meeting shows only “Private meeting”. No title, no names.</p></div>
-        <div class="rv"><h3>Honest when offline</h3><p>If the network drops, the panel dims, keeps the last known state and says when that was.</p></div>
-        <div class="rv"><h3>Report a problem</h3><p>A broken screen or missing chair goes straight to the console as an issue.</p></div>
+        <div class="rv"><h3>Honest when offline</h3><p>If the network drops, the panel dims and keeps the last known state, with its time.</p></div>
+        <div class="rv"><h3>Managed from the console</h3><p>Panel health, faults reported at the door, and every action in the audit log.</p></div>
       </div>
     </section>
 
-    <section class="sec" id="specs">
+    <section class="ap-sec" id="secure">
+      <div class="wrap ap-narrow center rv">
+        <p class="ap-eyebrow">Locked down</p>
+        <h2 class="ap-title">Only what the door needs.</h2>
+        <p class="ap-body">Delta runs locked to the Diwan app. The camera, microphone, Wi-Fi and Bluetooth stay switched off unless you ask for them, and the panel reaches nothing but your Diwan server.</p>
+      </div>
+    </section>
+
+    <section class="ap-sec alt" id="buy">
+      <div class="wrap ap-narrow center rv">
+        <p class="ap-eyebrow">How to order</p>
+        <h2 class="ap-title">Start with one floor.</h2>
+        <p class="ap-body">We supply, install and set up every panel with Diwan. Most organisations begin with a pilot floor and roll out from there.</p>
+      </div>
+      <div class="wrap ap-buy rv">
+        <div><b>Pilot</b><span>One floor, about 20 rooms, live in five weeks</span></div>
+        <div><b>Full deployment</b><span>Every meeting room, in phases you choose</span></div>
+        <div><b>Support</b><span>Quarterly maintenance and security updates, in country</span></div>
+      </div>
+      <div class="wrap ctas center-ctas rv"><a class="btn green" href="media/diwan-delta-datasheet-en.pdf" download>Datasheet (English, PDF)</a><a class="btn outline" href="media/diwan-delta-datasheet-ar.pdf" download lang="ar">ورقة المواصفات (عربي)</a></div>
+      <p class="wrap note center">For a quote, contact your Diwan account manager.</p>
+    </section>
+
+    <section class="ap-sec" id="specs">
       <div class="wrap rv">
-        <p class="kicker">Specifications</p>
-        <h2>Target specification.</h2>
-        <p class="lede">Delta is built on a proven 10.1-inch Android panel platform. Final values are confirmed with the manufacturer before the first production run.</p>
+        <p class="ap-eyebrow">Diwan Delta</p>
+        <h2 class="ap-title">Specifications.</h2>
       </div>
       <div class="wrap spec rv">
         <table>
-          <tr><th>Display</th><td>10.1-inch IPS, 1280 × 800, 350 nits or brighter, wide viewing angle</td></tr>
-          <tr><th>Touch</th><td>10-point capacitive, anti-glare glass</td></tr>
-          <tr><th>Platform</th><td>Quad-core Rockchip processor class, 2 to 4 GB RAM, 16 to 32 GB storage</td></tr>
-          <tr><th>Operating system</th><td>Android, locked to the Diwan door panel app</td></tr>
-          <tr><th>Network</th><td>Gigabit Ethernet with 802.1X; optional dual-band Wi-Fi with WPA2/WPA3 Enterprise</td></tr>
-          <tr><th>Power</th><td>PoE+ (IEEE 802.3at) or 12 V DC</td></tr>
-          <tr><th>Halo light</th><td>RGB light line around the whole edge, following the room state</td></tr>
-          <tr><th>Card reader</th><td>Optional 13.56 MHz NFC for tap check-in</td></tr>
-          <tr><th>Sensors</th><td>Ambient light; occupancy sensor optional</td></tr>
-          <tr><th>Body</th><td>Aluminium unibody, graphite or sand anodised; edge-to-edge glass</td></tr>
-          <tr><th>Mounting</th><td>Hidden magnetic wall plate, mullion side bracket, VESA 75</td></tr>
-          <tr><th>Size</th><td>About 255 × 170 × 16 mm, floating 15 mm off the wall</td></tr>
-          <tr><th>Compliance</th><td>CE, FCC and RoHS from the manufacturer; Oman TRA type approval before deployment</td></tr>
+          <tr><th>Display</th><td>10.1-inch IPS, 1280 × 800 (16:10), 280 cd/m², contrast 1500:1, viewing angle 85° all round</td></tr>
+          <tr><th>Touch</th><td>10-point capacitive</td></tr>
+          <tr><th>Processor</th><td>Rockchip RK3568, quad-core Cortex-A55</td></tr>
+          <tr><th>Memory</th><td>2 GB RAM (4 GB option); 32 GB storage (64 GB option)</td></tr>
+          <tr><th>Operating system</th><td>Android 11, locked to the Diwan door panel app</td></tr>
+          <tr><th>Network</th><td>Gigabit Ethernet; Wi-Fi 6 (802.11a/b/g/n/ac/ax); Bluetooth 5.4; 4G optional</td></tr>
+          <tr><th>Power</th><td>PoE+ (IEEE 802.3at, up to 30 W) or 12 V DC adapter</td></tr>
+          <tr><th>Light ring</th><td>RGB light ring around the full edge, mixed colours</td></tr>
+          <tr><th>Card readers</th><td>NFC 13.56 MHz (ISO/IEC 14443 A/B, 15693, MIFARE Classic); RFID 125 kHz (EM4100)</td></tr>
+          <tr><th>Camera and audio</th><td>5 MP camera; single microphone; 2 × 2 W speakers (off unless enabled)</td></tr>
+          <tr><th>Ports</th><td>RJ45, USB 3.0, USB with RS-232 serial, micro USB OTG, 3.5 mm audio and mic, SD card up to 64 GB, SIM slot optional, DC in</td></tr>
+          <tr><th>Sensors</th><td>G-sensor for landscape or portrait</td></tr>
+          <tr><th>Size</th><td>259.4 × 178.4 × 26 mm; active screen area 217.4 × 136.4 mm</td></tr>
+          <tr><th>Mounting</th><td>VESA 75 × 75 mm</td></tr>
+          <tr><th>Colour</th><td>Black, with white available</td></tr>
+          <tr><th>Environment</th><td>Operating 0 to 40 °C, 20 to 80% humidity; storage −20 to 60 °C</td></tr>
+          <tr><th>Compliance</th><td>CCC, CE and FCC from the manufacturer; Oman TRA type approval before deployment</td></tr>
         </table>
       </div>
-      <div class="wrap ctas center-ctas rv"><a class="btn green" href="media/diwan-delta-datasheet-en.pdf" download>Datasheet (English, PDF)</a><a class="btn outline" href="media/diwan-delta-datasheet-ar.pdf" download lang="ar">ورقة المواصفات (عربي)</a></div>
+      <p class="wrap note">Figures from the manufacturer's datasheet. Images are product renderings.</p>
     </section>
   </main>
 
@@ -120,7 +177,7 @@
     <div class="border" style="margin-top:-70px;margin-bottom:56px"></div>
     <div class="wrap row">
       <a class="brand" href="index.html" aria-label="Diwan home"><span class="tile"><svg viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg></span><span class="wm">DIWAN</span><span class="sep"></span><span class="wm-ar" lang="ar">ديوان</span></a>
-      <p>Diwan Delta is a concept device. Images are product renderings.</p>
+      <p>Rooms, desks and door panels, on your own servers in Oman.</p>
       <button class="lang-btn" type="button" data-lang="ar" lang="ar">العربية</button>
     </div>
   </footer>
