@@ -64,6 +64,8 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 CREATE INDEX IF NOT EXISTS ix_book_res ON bookings(kind, resource_id, start);
 CREATE INDEX IF NOT EXISTS ix_book_user ON bookings(user_id, start);
+CREATE INDEX IF NOT EXISTS ix_book_status_end ON bookings(status, "end");
+CREATE INDEX IF NOT EXISTS ix_book_kind_start ON bookings(kind, start);
 
 CREATE TRIGGER IF NOT EXISTS no_overlap_insert BEFORE INSERT ON bookings
 WHEN NEW.status IN ('pending','confirmed','checked_in')
@@ -102,6 +104,12 @@ CREATE TABLE IF NOT EXISTS visitors (
   company TEXT NOT NULL DEFAULT '', arrive INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'expected',
   code TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS ix_issues_status ON issues(status, created_at);
+CREATE INDEX IF NOT EXISTS ix_visitors_host ON visitors(host_id, arrive);
+CREATE INDEX IF NOT EXISTS ix_visitors_arrive ON visitors(arrive);
+CREATE INDEX IF NOT EXISTS ix_desks_floor ON desks(floor_id);
+CREATE INDEX IF NOT EXISTS ix_rooms_floor ON rooms(floor_id);
+CREATE INDEX IF NOT EXISTS ix_panels_seen ON panels(last_seen);
 CREATE TABLE IF NOT EXISTS audit (
   id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
   entity TEXT NOT NULL, detail TEXT NOT NULL, prev_hash TEXT NOT NULL, hash TEXT NOT NULL
@@ -190,6 +198,55 @@ def verify_audit(conn) -> dict:
         prev_hash = h
         n += 1
     return {"ok": True, "checked": n}
+
+
+# --------------------------------------------------------------------------- backup and restore
+
+def backup(dest: str | Path) -> dict:
+    """Copy the live database to `dest` with SQLite's online backup API (safe while Diwan is running)."""
+    dest = Path(dest)
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"No Diwan database at {DB_PATH}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    src = connect()
+    if not src.execute("SELECT 1 FROM sqlite_master WHERE name = 'bookings'").fetchone():
+        src.close()
+        raise ValueError(f"{DB_PATH} is not a Diwan database (no bookings table)")
+    out = sqlite3.connect(dest)
+    try:
+        src.backup(out)
+    finally:
+        out.close()
+        src.close()
+    return check(dest)
+
+
+def check(path: str | Path) -> dict:
+    """Open a database file and report whether it is sound: integrity, row counts and the audit chain."""
+    conn = sqlite3.connect(Path(path))
+    conn.row_factory = sqlite3.Row
+    try:
+        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        counts = {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                  for t in ("buildings", "floors", "rooms", "desks", "users", "bookings", "audit")}
+        return {"integrity": integrity, "counts": counts, "audit": verify_audit(conn)}
+    finally:
+        conn.close()
+
+
+def restore(src: str | Path) -> dict:
+    """Replace the live database with a backup. Checks the backup first and refuses a damaged one."""
+    report = check(src)
+    if report["integrity"] != "ok" or not report["audit"]["ok"]:
+        raise ValueError(f"Backup failed its checks: {report}")
+    source = sqlite3.connect(Path(src))
+    live = connect()
+    try:
+        source.backup(live)
+    finally:
+        live.close()
+        source.close()
+    return check(DB_PATH)
 
 
 # --------------------------------------------------------------------------- seed

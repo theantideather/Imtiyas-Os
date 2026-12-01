@@ -6,24 +6,31 @@ import csv
 import io
 import json
 import random
-import re
+import secrets
 import sqlite3
 import string
 import time
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from . import db
+from . import hardening as hd
 
 HERE = Path(__file__).resolve().parent
-app = FastAPI(title="Diwan", version="0.1.0", docs_url="/api/docs", redoc_url=None)
+# API docs only when asked for (DIWAN_DOCS=1); never by default in production.
+app = FastAPI(title="Diwan", version="0.1.0", docs_url="/api/docs" if hd.DOCS else None,
+              openapi_url="/api/openapi.json" if hd.DOCS else None, redoc_url=None)
+hd.install(app)
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 
@@ -32,19 +39,24 @@ ACTIVE = db.ACTIVE
 
 # --------------------------------------------------------------------------- lifecycle
 
-@app.on_event("startup")
-async def _startup() -> None:
+@asynccontextmanager
+async def lifespan(_app):
     db.init()
 
     async def sweeper():
         while True:
             try:
                 sweep()
-            except Exception:  # never let the sweeper die
-                pass
+            except Exception:  # never let the sweeper die, but say what went wrong
+                hd.log.exception("sweeper failed")
             await asyncio.sleep(30)
 
-    asyncio.get_event_loop().create_task(sweeper())
+    task = asyncio.get_running_loop().create_task(sweeper())
+    yield
+    task.cancel()
+
+
+app.router.lifespan_context = lifespan
 
 
 @app.middleware("http")
@@ -56,6 +68,15 @@ async def security_headers(request: Request, call_next):
     )
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "same-origin"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()"
+    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https":
+        resp.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    path = request.url.path
+    if path.startswith("/api/"):
+        resp.headers.setdefault("Cache-Control", "no-store")
+    elif path.startswith(("/static/", "/media/")):
+        resp.headers.setdefault("Cache-Control", "public, max-age=86400")
     return resp
 
 
@@ -82,10 +103,15 @@ def sweep(now: int | None = None) -> int:
 # still enforced on the server for every call.
 
 def current_user(request: Request) -> dict:
-    uid = request.cookies.get("uid") or "1"
+    uid = request.cookies.get("uid")
+    if not uid and not hd.DEMO:
+        raise HTTPException(401, "Please sign in")
+    uid = uid or "1"
     with db.ro() as c:
         u = c.execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
         if not u:
+            if not hd.DEMO:
+                raise HTTPException(401, "Please sign in")
             u = c.execute("SELECT * FROM users WHERE id = 1").fetchone()
     u = dict(u)
     u["favourites"] = json.loads(u["favourites"])
@@ -263,9 +289,15 @@ async def qr_checkin_page(request: Request, kind: str, rid: int):
 
 @app.get("/api/health")
 def health():
-    with db.ro() as c:
-        last = c.execute("SELECT MAX(last_seen) FROM panels").fetchone()[0]
-        offline = c.execute("SELECT COUNT(*) FROM panels WHERE last_seen < ?", (int(time.time()) - 120,)).fetchone()[0]
+    """For uptime monitoring: 200 when the database answers, 503 when it does not."""
+    try:
+        with db.ro() as c:
+            c.execute("SELECT 1").fetchone()
+            last = c.execute("SELECT MAX(last_seen) FROM panels").fetchone()[0]
+            offline = c.execute("SELECT COUNT(*) FROM panels WHERE last_seen < ?", (int(time.time()) - 120,)).fetchone()[0]
+    except Exception:
+        hd.log.exception("health check: database unavailable")
+        return JSONResponse({"app": "ok", "database": "down"}, status_code=503)
     return {"app": "ok", "database": "ok", "scheduler": "ok", "panels_offline": offline, "last_panel_seen": last}
 
 
@@ -275,7 +307,7 @@ def me(user: dict = Depends(current_user)):
 
 
 class Prefs(BaseModel):
-    uid: int | None = None
+    uid: int | None = Field(default=None, ge=1)
     lang: str | None = Field(default=None, pattern="^(en|ar)$")
     numerals: str | None = Field(default=None, pattern="^(latn|arab)$")
 
@@ -285,7 +317,14 @@ def set_me(p: Prefs, request: Request):
     user = current_user(request)
     resp = JSONResponse({"ok": True})
     if p.uid:
-        resp.set_cookie("uid", str(p.uid), httponly=True, samesite="lax")
+        # Switching persona is a demo feature only. Production signs in with OpenID Connect.
+        if not hd.DEMO:
+            raise HTTPException(403, "Persona switching is only available in the demo")
+        with db.ro() as c:
+            if not c.execute("SELECT 1 FROM users WHERE id = ?", (p.uid,)).fetchone():
+                raise HTTPException(404, "No such user")
+        secure = request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"
+        resp.set_cookie("uid", str(p.uid), httponly=True, samesite="lax", secure=secure, max_age=12 * 3600)
         user = {"id": p.uid}
     with db.tx() as c:
         if p.lang:
@@ -295,8 +334,7 @@ def set_me(p: Prefs, request: Request):
     return resp
 
 
-@app.get("/api/meta")
-def meta():
+def _meta():
     with db.ro() as c:
         return {
             "buildings": db.rows(c.execute("SELECT * FROM buildings")),
@@ -304,14 +342,21 @@ def meta():
             "users": db.rows(c.execute("SELECT id, name, name_ar, role, dept FROM users ORDER BY id")),
             "rules": db.rules(c),
             "equipment": db.EQUIPMENT,
-            "now": int(time.time()),
         }
+
+
+@app.get("/api/meta")
+def meta():
+    # Buildings, floors and rules change rarely: cache for 30 seconds; edits clear the cache.
+    return {**hd.cache.get_or_set("meta", 30, _meta), "now": int(time.time())}
 
 
 @app.get("/api/floors/{floor_id}/live")
 def floor_live(floor_id: int, at: int | None = None, until: int | None = None):
     now = at or int(time.time())
     end = until or now + 1800
+    if end <= now or end - now > 86400:
+        raise HTTPException(400, "The time window must be between 1 second and 24 hours")
     with db.ro() as c:
         floor = c.execute("SELECT * FROM floors WHERE id = ?", (floor_id,)).fetchone()
         if not floor:
@@ -325,15 +370,19 @@ def floor_live(floor_id: int, at: int | None = None, until: int | None = None):
                 "SELECT 1 FROM bookings WHERE kind='room' AND resource_id=? AND status IN ('pending','confirmed','checked_in')"
                 ' AND start < ? AND "end" > ?', (room["id"], end, now)).fetchone() and room["state"] != "closed"
             rooms.append(room)
+        # one query for every desk booking on the floor, instead of one per desk
+        taken = {}
+        for b in c.execute(
+                "SELECT b.resource_id, b.id, b.status, b.user_id, u.name, u.name_ar, u.dept FROM bookings b"
+                " JOIN users u ON u.id = b.user_id JOIN desks d ON d.id = b.resource_id"
+                " WHERE b.kind='desk' AND d.floor_id = ? AND b.status IN ('pending','confirmed','checked_in')"
+                ' AND b.start < ? AND b."end" > ? ORDER BY b.start', (floor_id, end, now)):
+            taken.setdefault(b["resource_id"], {k: b[k] for k in ("id", "status", "user_id", "name", "name_ar", "dept")})
         desks = []
         for row in c.execute("SELECT * FROM desks WHERE floor_id = ? ORDER BY id", (floor_id,)).fetchall():
             d = dict(row)
             d["features"] = json.loads(d["features"])
-            b = c.execute(
-                "SELECT b.id, b.status, b.user_id, u.name, u.name_ar, u.dept FROM bookings b JOIN users u ON u.id = b.user_id"
-                " WHERE b.kind='desk' AND b.resource_id=? AND b.status IN ('pending','confirmed','checked_in')"
-                ' AND b.start < ? AND b."end" > ?', (d["id"], end, now)).fetchone()
-            d["booking"] = dict(b) if b else None
+            d["booking"] = taken.get(d["id"])
             desks.append(d)
         return {"floor": dict(floor), "rooms": rooms, "desks": desks, "now": now}
 
@@ -341,6 +390,10 @@ def floor_live(floor_id: int, at: int | None = None, until: int | None = None):
 @app.get("/api/rooms/search")
 def search_rooms(start: int, end: int, capacity: int = 1, equipment: str = "", building: int | None = None,
                  user: dict = Depends(current_user)):
+    if end <= start or end - start > 86400:
+        raise HTTPException(400, "Search a window of up to 24 hours")
+    if not 1 <= capacity <= 500 or len(equipment) > 200:
+        raise HTTPException(400, "Invalid search")
     need = [e for e in equipment.split(",") if e]
     with db.ro() as c:
         q = ("SELECT r.*, f.name AS floor, f.name_ar AS floor_ar, f.building_id FROM rooms r JOIN floors f ON f.id = r.floor_id"
@@ -349,15 +402,15 @@ def search_rooms(start: int, end: int, capacity: int = 1, equipment: str = "", b
         if building:
             q += " AND f.building_id = ?"
             args.append(building)
+        busy = {r[0] for r in c.execute(
+            "SELECT DISTINCT resource_id FROM bookings WHERE kind='room' AND status IN ('pending','confirmed','checked_in')"
+            ' AND start < ? AND "end" > ?', (end, start))}
         out = []
         for row in c.execute(q + " ORDER BY r.capacity, r.name", args).fetchall():
             room = room_row(row)
             if not all(e in room["equipment"] for e in need):
                 continue
-            clash = c.execute(
-                "SELECT 1 FROM bookings WHERE kind='room' AND resource_id=? AND status IN ('pending','confirmed','checked_in')"
-                ' AND start < ? AND "end" > ?', (room["id"], end, start)).fetchone()
-            if clash:
+            if room["id"] in busy:
                 continue
             room["favourite"] = room["id"] in user["favourites"]
             # "fit" score: smallest room that fits, favourites first
@@ -372,9 +425,9 @@ class BookingIn(BaseModel):
     resource_id: int
     start: int
     end: int
-    title: str = ""
+    title: str = Field(default="", max_length=120)
     attendees: int = Field(default=1, ge=1, le=500)
-    services: list[str] = []
+    services: list[str] = Field(default=[], max_length=10)
     repeat: str = Field(default="none", pattern="^(none|daily|weekly)$")
     count: int = Field(default=1, ge=1, le=12)
 
@@ -403,6 +456,8 @@ def create_booking(b: BookingIn, user: dict = Depends(current_user)):
 @app.post("/api/quickbook")
 def quick_book(minutes: int = 30, capacity: int = 1, user: dict = Depends(current_user)):
     """Book the smallest free room that fits, starting now. One tap from the home screen."""
+    if not 15 <= minutes <= 240 or not 1 <= capacity <= 500:
+        raise HTTPException(400, "Quick booking is 15 to 240 minutes")
     now = int(time.time())
     start = now - now % 60
     rooms = search_rooms(start, start + minutes * 60, capacity, "", None, user)
@@ -474,12 +529,16 @@ def _act(bid: int, user: dict, action: str, minutes: int = 15) -> dict:
 def booking_action(bid: int, action: str, minutes: int = 15, user: dict = Depends(current_user)):
     if action not in ("checkin", "cancel", "end", "extend"):
         raise HTTPException(404)
+    if not 5 <= minutes <= 240:
+        raise HTTPException(400, "Extend by 5 to 240 minutes")
     return _act(bid, user, action, minutes)
 
 
 @app.post("/api/checkin/{kind}/{rid}")
 def qr_checkin(kind: str, rid: int, user: dict = Depends(current_user)):
     """QR sticker check-in: finds your booking on this room or desk that is open for check-in."""
+    if kind not in ("room", "desk"):
+        raise HTTPException(404)
     now = int(time.time())
     with db.ro() as c:
         w = db.rules(c)["checkin_window_min"] * 60
@@ -500,43 +559,55 @@ def toggle_fav(room_id: int, user: dict = Depends(current_user)):
 
 
 @app.get("/api/people")
-def people(q: str = ""):
+def people(q: str = "", limit: int = 100, offset: int = 0, user: dict = Depends(current_user)):
+    if len(q) > 60 or not 1 <= limit <= 200 or offset < 0:
+        raise HTTPException(400, "Invalid search")
     now = int(time.time())
+    like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     with db.ro() as c:
         rows = db.rows(c.execute(
-            "SELECT id, name, name_ar, dept, role FROM users WHERE name LIKE ? OR name_ar LIKE ? OR dept LIKE ? ORDER BY name",
-            (f"%{q}%", f"%{q}%", f"%{q}%")))
+            "SELECT id, name, name_ar, dept, role FROM users WHERE name LIKE ? ESCAPE '\\' OR name_ar LIKE ? ESCAPE '\\'"
+            " OR dept LIKE ? ESCAPE '\\' ORDER BY name LIMIT ? OFFSET ?", (like, like, like, limit, offset)))
+        ids = [p["id"] for p in rows] or [0]
+        marks = ",".join("?" * len(ids))
+        # two queries for the whole page of people, instead of two per person
+        desks = {r["user_id"]: {k: r[k] for k in ("label", "zone", "floor_id", "floor", "floor_ar", "status")} for r in c.execute(
+            "SELECT b.user_id, d.label, d.zone, d.floor_id, f.name floor, f.name_ar floor_ar, b.status FROM bookings b"
+            " JOIN desks d ON d.id=b.resource_id JOIN floors f ON f.id=d.floor_id WHERE b.kind='desk'"
+            f" AND b.user_id IN ({marks}) AND b.status IN ('confirmed','checked_in') AND b.start <= ? AND b.\"end\" > ?",
+            (*ids, now + 3600, now))}
+        meets = {r["user_id"]: {k: r[k] for k in ("name", "name_ar", "end")} for r in c.execute(
+            "SELECT b.user_id, r.name, r.name_ar, b.\"end\" FROM bookings b JOIN rooms r ON r.id=b.resource_id WHERE b.kind='room'"
+            f" AND b.user_id IN ({marks}) AND b.status='checked_in' AND b.start <= ? AND b.\"end\" > ?", (*ids, now, now))}
         for p in rows:
-            d = c.execute(
-                "SELECT d.label, d.zone, d.floor_id, f.name floor, f.name_ar floor_ar, b.status FROM bookings b JOIN desks d ON d.id=b.resource_id"
-                " JOIN floors f ON f.id=d.floor_id WHERE b.kind='desk' AND b.user_id=? AND b.status IN ('confirmed','checked_in')"
-                ' AND b.start <= ? AND b."end" > ?', (p["id"], now + 3600, now)).fetchone()
-            m = c.execute(
-                "SELECT r.name, r.name_ar, b.\"end\" FROM bookings b JOIN rooms r ON r.id=b.resource_id WHERE b.kind='room' AND b.user_id=?"
-                " AND b.status='checked_in' AND b.start <= ? AND b.\"end\" > ?", (p["id"], now, now)).fetchone()
-            p["desk"] = dict(d) if d else None
-            p["meeting"] = dict(m) if m else None
+            p["desk"] = desks.get(p["id"])
+            p["meeting"] = meets.get(p["id"])
         return rows
 
 
 class VisitorIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
-    company: str = ""
+    company: str = Field(default="", max_length=80)
     arrive: int
 
 
 @app.get("/api/visitors")
-def visitors(user: dict = Depends(current_user)):
+def visitors(limit: int = 100, offset: int = 0, user: dict = Depends(current_user)):
+    if not 1 <= limit <= 500 or offset < 0:
+        raise HTTPException(400, "Invalid page")
     with db.ro() as c:
         q = "SELECT v.*, u.name host FROM visitors v JOIN users u ON u.id = v.host_id"
         if user["role"] == "staff":
-            return db.rows(c.execute(q + " WHERE host_id = ? ORDER BY arrive DESC", (user["id"],)))
-        return db.rows(c.execute(q + " ORDER BY arrive DESC"))
+            return db.rows(c.execute(q + " WHERE host_id = ? ORDER BY arrive DESC LIMIT ? OFFSET ?", (user["id"], limit, offset)))
+        return db.rows(c.execute(q + " ORDER BY arrive DESC LIMIT ? OFFSET ?", (limit, offset)))
 
 
 @app.post("/api/visitors")
 def add_visitor(v: VisitorIn, user: dict = Depends(current_user)):
-    code = "".join(random.choices("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", k=4))
+    now = int(time.time())
+    if not now - 86400 <= v.arrive <= now + 90 * 86400:
+        raise HTTPException(400, "Arrival must be within the next 90 days")
+    code = "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(6))
     with db.tx() as c:
         c.execute("INSERT INTO visitors (host_id, name, company, arrive, code) VALUES (?,?,?,?,?)",
                   (user["id"], v.name, v.company, v.arrive, code))
@@ -547,13 +618,15 @@ def add_visitor(v: VisitorIn, user: dict = Depends(current_user)):
 class IssueIn(BaseModel):
     room_id: int
     kind: str = Field(pattern="^(screen|video|cleaning|temperature|furniture|other)$")
-    note: str = ""
+    note: str = Field(default="", max_length=300)
 
 
 @app.post("/api/issues")
 def add_issue(i: IssueIn, request: Request):
     user = current_user(request)
     with db.tx() as c:
+        if not c.execute("SELECT 1 FROM rooms WHERE id = ?", (i.room_id,)).fetchone():
+            raise HTTPException(404, "No such room")
         c.execute("INSERT INTO issues (room_id, user_id, kind, note, created_at) VALUES (?,?,?,?,?)",
                   (i.room_id, user["id"], i.kind, i.note[:300], int(time.time())))
         db.audit(c, user["email"], "issue_report", f"room:{i.room_id}", {"kind": i.kind})
@@ -585,14 +658,24 @@ def panel_payload(c, room_id: int) -> dict:
 PANEL_USER = {"id": 0, "email": "door-panel", "role": "manager", "favourites": []}
 
 
-@app.get("/api/panel/{room_id}")
+def panel_device(request: Request) -> None:
+    """Door panels are devices, not people. When DIWAN_PANEL_TOKEN is set, each must present it."""
+    if hd.PANEL_TOKEN and not secrets.compare_digest(request.headers.get("x-panel-token", ""), hd.PANEL_TOKEN):
+        raise HTTPException(401, "Unknown door panel")
+
+
+@app.get("/api/panel/{room_id}", dependencies=[Depends(panel_device)])
 def panel_get(room_id: int):
     with db.tx() as c:
         return panel_payload(c, room_id)
 
 
-@app.post("/api/panel/{room_id}/{action}")
+@app.post("/api/panel/{room_id}/{action}", dependencies=[Depends(panel_device)])
 def panel_action(room_id: int, action: str, minutes: int = 30):
+    if action not in ("walkin", "checkin", "extend", "end"):
+        raise HTTPException(404)
+    if not 5 <= minutes <= 240:
+        raise HTTPException(400, "5 to 240 minutes")
     now = int(time.time())
     with db.tx() as c:
         st = panel_payload(c, room_id)
@@ -657,6 +740,8 @@ def overview(user: dict = Depends(manager_up)):
 
 @app.get("/api/admin/report")
 def report(days: int = 14, user: dict = Depends(manager_up)):
+    if not 1 <= days <= 90:
+        raise HTTPException(400, "Report on 1 to 90 days")
     now = int(time.time())
     since = now - days * 86400
     with db.ro() as c:
@@ -725,8 +810,17 @@ def get_rules(user: dict = Depends(manager_up)):
         return db.rules(c)
 
 
+RULE_BOUNDS = {"checkin_window_min": (1, 60), "max_duration_min": (15, 1440), "advance_days": (1, 365),
+               "hours_start": (0, 23), "hours_end": (1, 24), "soon_min": (0, 120), "approval_capacity": (1, 500),
+               "desk_checkin_required": (0, 1)}
+
+
 @app.put("/api/admin/rules")
 def put_rules(new: dict[str, int], user: dict = Depends(admin_only)):
+    for k, v in new.items():
+        lo, hi = RULE_BOUNDS.get(k, (None, None))
+        if lo is None or not lo <= v <= hi:
+            raise HTTPException(400, f"Invalid value for {k}")
     with db.tx() as c:
         old = db.rules(c)
         changed = {k: [old[k], v] for k, v in new.items() if k in old and old[k] != v}
@@ -734,16 +828,17 @@ def put_rules(new: dict[str, int], user: dict = Depends(admin_only)):
             c.execute("UPDATE rules SET value=? WHERE key=?", (str(int(v)), k))
         if changed:
             db.audit(c, user["email"], "rules_change", "rules", changed)
+            hd.cache.clear()
         return db.rules(c)
 
 
 class RoomPatch(BaseModel):
-    name: str | None = None
-    name_ar: str | None = None
+    name: str | None = Field(default=None, min_length=1, max_length=60)
+    name_ar: str | None = Field(default=None, max_length=60)
     capacity: int | None = Field(default=None, ge=1, le=500)
-    equipment: list[str] | None = None
-    x: int | None = None
-    y: int | None = None
+    equipment: list[str] | None = Field(default=None, max_length=10)
+    x: int | None = Field(default=None, ge=0, le=5000)
+    y: int | None = Field(default=None, ge=0, le=5000)
     w: int | None = Field(default=None, ge=40)
     h: int | None = Field(default=None, ge=40)
     requires_approval: bool | None = None
@@ -758,7 +853,11 @@ def patch_room(room_id: int, p: RoomPatch, user: dict = Depends(admin_only)):
         data["equipment"] = json.dumps(data["equipment"])
     if not data:
         raise HTTPException(400, "Nothing to change")
+    if "equipment" in p.model_dump(exclude_none=True) and not set(p.equipment or []) <= set(db.EQUIPMENT):
+        raise HTTPException(400, "Unknown equipment")
     with db.tx() as c:
+        if not c.execute("SELECT 1 FROM rooms WHERE id=?", (room_id,)).fetchone():
+            raise HTTPException(404, "No such room")
         c.execute(f"UPDATE rooms SET {', '.join(f'{k}=?' for k in data)} WHERE id=?", (*data.values(), room_id))
         db.audit(c, user["email"], "room_update", f"room:{room_id}", {k: v for k, v in data.items()})
         return room_row(c.execute("SELECT * FROM rooms WHERE id=?", (room_id,)).fetchone())
@@ -766,8 +865,8 @@ def patch_room(room_id: int, p: RoomPatch, user: dict = Depends(admin_only)):
 
 class RoomNew(BaseModel):
     floor_id: int
-    name: str = Field(min_length=1)
-    name_ar: str = ""
+    name: str = Field(min_length=1, max_length=60)
+    name_ar: str = Field(default="", max_length=60)
     capacity: int = Field(ge=1, le=500)
     x: int = 400
     y: int = 400
@@ -786,14 +885,16 @@ def new_room(p: RoomNew, user: dict = Depends(admin_only)):
 
 
 class DeskPatch(BaseModel):
-    x: int | None = None
-    y: int | None = None
+    x: int | None = Field(default=None, ge=0, le=5000)
+    y: int | None = Field(default=None, ge=0, le=5000)
     active: bool | None = None
 
 
 @app.put("/api/admin/desks/{desk_id}")
 def patch_desk(desk_id: int, p: DeskPatch, user: dict = Depends(admin_only)):
     data = p.model_dump(exclude_none=True)
+    if not data:
+        raise HTTPException(400, "Nothing to change")
     with db.tx() as c:
         c.execute(f"UPDATE desks SET {', '.join(f'{k}=?' for k in data)} WHERE id=?", (*data.values(), desk_id))
         db.audit(c, user["email"], "desk_update", f"desk:{desk_id}", data)
@@ -812,11 +913,13 @@ def panels(user: dict = Depends(manager_up)):
 
 
 @app.get("/api/admin/issues")
-def issues(user: dict = Depends(manager_up)):
+def issues(limit: int = 200, offset: int = 0, user: dict = Depends(manager_up)):
+    if not 1 <= limit <= 500 or offset < 0:
+        raise HTTPException(400, "Invalid page")
     with db.ro() as c:
         return db.rows(c.execute(
             "SELECT i.*, r.name room, u.name reporter FROM issues i LEFT JOIN rooms r ON r.id=i.room_id LEFT JOIN users u ON u.id=i.user_id"
-            " ORDER BY i.status='resolved', i.created_at DESC"))
+            " ORDER BY i.status='resolved', i.created_at DESC LIMIT ? OFFSET ?", (limit, offset)))
 
 
 @app.post("/api/admin/issues/{iid}/resolve")
@@ -836,10 +939,13 @@ def visitor_arrive(vid: int, user: dict = Depends(manager_up)):
 
 
 @app.get("/api/admin/audit")
-def audit_log(limit: int = 200, user: dict = Depends(manager_up)):
+def audit_log(limit: int = 200, before: int | None = None, user: dict = Depends(manager_up)):
+    """Newest first. Pass ?before=<id> with the last id you have to read the next page."""
+    if not 1 <= limit <= 1000:
+        raise HTTPException(400, "Invalid page")
     with db.ro() as c:
-        return {"rows": db.rows(c.execute("SELECT * FROM audit ORDER BY id DESC LIMIT ?", (min(limit, 1000),))),
-                "verify": db.verify_audit(c)}
+        rows = db.rows(c.execute("SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT ?", (before or 2**62, limit)))
+        return {"rows": rows, "next_before": rows[-1]["id"] if len(rows) == limit else None, "verify": db.verify_audit(c)}
 
 
 @app.get("/api/qr.svg")
@@ -847,8 +953,8 @@ def qr_svg(data: str):
     import qrcode
     import qrcode.image.svg
 
-    if len(data) > 300:
-        raise HTTPException(400)
+    if not data or len(data) > 300:
+        raise HTTPException(400, "Invalid QR content")
     img = qrcode.make(data, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2)
     buf = io.BytesIO()
     img.save(buf)

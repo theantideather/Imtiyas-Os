@@ -46,7 +46,15 @@ head = f"""<meta charset="utf-8">
 <meta name="description" content="{DESC}">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
-<meta property="og:image" content="media/v2-photo-panel.webp">
+<meta property="og:image" content="https://bookdiwan.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bookdiwan.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bookdiwan.netlify.app/">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
 <title>{TITLE}</title>"""
 
 # Static site
@@ -91,8 +99,11 @@ HW_DESC = "Diwan Delta: the 10.1-inch door panel for Diwan. One PoE cable, light
 <meta name="description" content="{HW_DESC}">
 <meta property="og:title" content="Diwan Delta">
 <meta property="og:description" content="{HW_DESC}">
-<meta property="og:image" content="media/delta2-hero.webp">
-<title>Diwan Delta</title>
+<meta property="og:image" content="https://bookdiwan.netlify.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bookdiwan.netlify.app/hardware.html">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<title>Diwan Delta · door panel</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="stylesheet" href="showcase.css">
@@ -121,9 +132,16 @@ for src, out, lang in (("index.src.html", "index.html", "en"), ("ar.src.html", "
     drawing = (DELTA / f"drawing-{lang}.svg").read_text()
     (DIST / "delta" / out).write_text(page.replace("<!--DRAWING-->", drawing).replace("<!--MARK-->", MARK))
 
+# Launch files: 404, privacy, robots.txt, sitemap.xml, favicons, manifest, share image (made by launch_kit.py)
+for f in (HERE / "site-extra").iterdir():
+    shutil.copy2(f, DIST / f.name)
+
 (DIST / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'
 /media/*
   Cache-Control: public, max-age=604800

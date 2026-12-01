@@ -56,3 +56,23 @@ tests/           API and rule tests
 ## Not built yet
 
 OpenID Connect sign-in (the demo uses persona switching), PostgreSQL, offline installer bundle, SIEM forwarding. These are marked "Planned" on the product page.
+
+## Running Diwan in production
+
+| Setting | What it does |
+| --- | --- |
+| `DIWAN_DEMO=0` | Production mode: every API call needs a signed-in session; the persona picker is off. The default (`1`) is the demo. |
+| `DIWAN_DOCS=1` | Serve the API reference at `/api/docs`. On in demo mode, off in production unless set. |
+| `DIWAN_PANEL_TOKEN=...` | Door panels must send this token (`X-Panel-Token`). Give each panel its setup link once: `/panel/<room>#token=...`. |
+| `DIWAN_RATE_LIMITS=0` | Turns rate limiting off. Only for load tests. |
+| `DIWAN_LOG_LEVEL=INFO` | Log level. Every API request is logged with a request ID that also appears in error replies. |
+
+**Limits built in:** sign-in 10 a minute, writes 60 a minute, exports 6 a minute and reads 600 a minute per address; door panels 30 actions and 120 reads a minute per room. Request bodies are capped at 64 KB. Over a limit, the reply is `429` with `Retry-After`.
+
+**Double submits:** a repeated booking, visitor or issue request within 10 seconds (or with the same `Idempotency-Key`) returns the first result instead of creating a second record.
+
+**Uptime monitoring:** point the monitor at `/api/health`. It answers `200` when the database responds and `503` when it does not.
+
+**Backups:** run `python3 scripts/backup.py backup /path/to/backups` daily from cron, and `python3 scripts/backup.py drill /path/to/backups` monthly. The drill restores the backup into a scratch copy and compares every table, so it proves the backup can actually be restored.
+
+**Tests:** `python3 -m pytest tests` covers rate limits, size limits, double submits, pagination, error replies, sign-in in production mode, object-level access, admin-only routes, a real 20-user concurrent booking race, and a full backup and restore.

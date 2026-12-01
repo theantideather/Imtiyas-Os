@@ -8,6 +8,10 @@
       home: "Home", rooms: "Rooms", desks: "Desks", people: "People", bookings: "Bookings", visitors: "Visitors",
       good_morning: "Good morning", good_afternoon: "Good afternoon", good_evening: "Good evening",
       book: "Book", book_room: "Book room", book_desk: "Book desk", cancel: "Cancel", done: "Done", close: "Close",
+      err_timeout: "The server is taking too long. Please try again.", err_offline: "You are offline. Check the network and try again.",
+      err_network: "Could not reach Diwan. Please try again.", err_busy: "Too many requests. Please wait {s} seconds and try again.",
+      err_too_big: "That is too large to send.", err_signin: "Please sign in again.", err_server: "Something went wrong on our side. Please try again.",
+      err_input: "Please check what you entered.",
       checkin: "Check in", extend: "Extend", end_early: "End early", walkin: "Walk-in", end: "End",
       free: "Free", soon: "Next meeting soon", checkin_s: "Waiting for check-in", busy: "In use", prep: "Preparation", closed: "Closed",
       free_until: "Free until", free_all_day: "Free for the rest of the day", until: "until", next: "Next", now: "Now",
@@ -43,6 +47,10 @@
       home: "الرئيسية", rooms: "القاعات", desks: "المكاتب", people: "الزملاء", bookings: "الحجوزات", visitors: "الزوار",
       good_morning: "صباح الخير", good_afternoon: "مساء الخير", good_evening: "مساء الخير",
       book: "احجز", book_room: "احجز القاعة", book_desk: "احجز المكتب", cancel: "إلغاء", done: "تم", close: "إغلاق",
+      err_timeout: "يستغرق الخادم وقتًا طويلًا. حاول مرة أخرى.", err_offline: "أنت غير متصل. تحقق من الشبكة وحاول مرة أخرى.",
+      err_network: "تعذّر الوصول إلى ديوان. حاول مرة أخرى.", err_busy: "طلبات كثيرة. انتظر {s} ثانية ثم حاول مرة أخرى.",
+      err_too_big: "الحجم أكبر من المسموح.", err_signin: "يرجى تسجيل الدخول مرة أخرى.", err_server: "حدث خطأ من جهتنا. حاول مرة أخرى.",
+      err_input: "يرجى مراجعة ما أدخلته.",
       checkin: "تسجيل الحضور", extend: "تمديد", end_early: "إنهاء مبكر", walkin: "حجز فوري", end: "إنهاء",
       free: "متاحة", soon: "اجتماع قريب", checkin_s: "بانتظار تسجيل الحضور", busy: "مشغولة", prep: "قيد التجهيز", closed: "مغلقة",
       free_until: "متاحة حتى", free_all_day: "متاحة لبقية اليوم", until: "حتى", next: "التالي", now: "الآن",
@@ -123,15 +131,56 @@
     localDate(ts) { return new Intl.DateTimeFormat("en-CA", { timeZone: I.tz }).format(ts * 1000); },
     localHM(ts) { return new Intl.DateTimeFormat("en-GB", { timeZone: I.tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ts * 1000); },
 
+    /* One way to call the server: a 15 s timeout, one retry for reads, a unique key on every submit
+       (so a double tap cannot book twice), and plain messages for every failure. */
     async api(url, opts) {
       opts = opts || {};
-      const init = { method: opts.method || "GET", headers: {}, credentials: "same-origin" };
+      const method = opts.method || "GET";
+      const init = { method, headers: {}, credentials: "same-origin" };
       if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
-      const r = await fetch(url, init);
-      const ct = r.headers.get("content-type") || "";
-      const data = ct.includes("json") ? await r.json() : await r.text();
-      if (!r.ok) { const e = new Error((data && data.detail) ? (typeof data.detail === "string" ? data.detail : "Invalid input") : r.statusText); e.status = r.status; throw e; }
-      return data;
+      // A door panel is given its device token once, in its setup link (#token=...); it is kept on the device.
+      if (url.startsWith("/api/panel/")) {
+        try {
+          const m = location.hash.match(/token=([^&]+)/);
+          if (m) { localStorage.setItem("diwan_panel_token", decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname + location.search); }
+          const tok = localStorage.getItem("diwan_panel_token");
+          if (tok) init.headers["X-Panel-Token"] = tok;
+        } catch (e) { /* storage blocked: the server will say if a token is needed */ }
+      }
+      if (method !== "GET") init.headers["Idempotency-Key"] = opts.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+      const tries = method === "GET" ? 2 : 1;
+      let lastErr;
+      for (let i = 0; i < tries; i++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), opts.timeout || 15000);
+        try {
+          const r = await fetch(url, { ...init, signal: ctrl.signal });
+          clearTimeout(timer);
+          const ct = r.headers.get("content-type") || "";
+          const data = ct.includes("json") ? await r.json().catch(() => null) : await r.text();
+          if (r.ok) return data;
+          const e = new Error(I.errorText(r.status, data, r.headers.get("Retry-After")));
+          e.status = r.status;
+          if (r.status >= 500 && i + 1 < tries) { lastErr = e; await new Promise((ok) => setTimeout(ok, 600)); continue; }
+          throw e;
+        } catch (err) {
+          clearTimeout(timer);
+          if (err.status) throw err;
+          const e = new Error(err.name === "AbortError" ? I.t("err_timeout") : (navigator.onLine === false ? I.t("err_offline") : I.t("err_network")));
+          e.status = 0; lastErr = e;
+          if (i + 1 < tries) { await new Promise((ok) => setTimeout(ok, 600)); continue; }
+          throw e;
+        }
+      }
+      throw lastErr;
+    },
+    errorText(status, data, retryAfter) {
+      if (status === 429) return I.t("err_busy").replace("{s}", retryAfter || "30");
+      if (status === 413) return I.t("err_too_big");
+      if (status === 401) return I.t("err_signin");
+      if (status >= 500) return I.t("err_server");
+      const d = data && data.detail;
+      return typeof d === "string" ? d : I.t("err_input");
     },
 
     h(tag, attrs, ...kids) {
